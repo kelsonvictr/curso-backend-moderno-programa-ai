@@ -7,7 +7,7 @@ Projeto de aula (Cap 05 · Backend Moderno). Um cadastro de livros que roda na A
   A infraestrutura fica em `backend/serverless.yml` (Serverless Framework v3).
 - `frontend/`: uma página HTML + JS sem build, publicada na Vercel.
 - `.github/workflows/deploy.yml`: publica o backend a cada push na `main`.
-- `docs/arquitetura.drawio`: o desenho da arquitetura. Eu atualizo antes de cada mudança.
+- `docs/arquitetura.png`: o desenho da arquitetura (o mapa do capítulo). Eu desenho antes de cada mudança.
 
 ## Regras para o agente
 1. **Não rode nada que mexa na nuvem.** Quem publica é a esteira (`deploy.yml`), a cada push.

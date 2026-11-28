@@ -1,0 +1,1 @@
+../../pecas-serverless/assets/scene.js

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>O servidor que dorme, peça por peça · Cap 05 · Programa AI</title>
+<link rel="stylesheet" href="assets/hud.css" />
+<script type="importmap">{"imports": {"three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/"}}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/timings.js"></script>
+<script src="assets/digita.js"></script>
+</head>
+<body class="h" style="width:1920px;height:1080px">
+<div id="root" data-composition-id="main" data-start="0" data-duration="81.77" data-width="1920" data-height="1080" data-fps="30">
+  <canvas id="cena" width="1920" height="1080" data-layout-allow-overflow></canvas>
+  <div id="rotulos"></div>
+  <div id="editor"><div class="barra"><i></i><i></i><i></i><span id="editor-titulo" data-layout-ignore>serverless.yml</span></div><div id="editor-texto"></div></div>
+  <div id="pecas"></div>
+  <div id="titulo-peca"><span id="titulo-letra"></span><span id="titulo-nome"></span></div>
+  <div id="legenda"><span id="palavra"></span></div>
+  <div id="carimbo">CONFERIDO<small>PROF. KELSON · PROGRAMA AI</small></div>
+  <div id="fim"><img src="assets/logo-full.svg" alt="Programa AI" /><h1></h1><p></p></div>
+<audio id="trilha" src="assets/trilha.mp3" data-start="0" data-duration="81.77" data-track-index="9" data-volume="0.26"></audio>
+<audio id="voz-C01" src="assets/voz/llm-06416bd98bb7051a83e3.mp3" data-start="0.8" data-duration="3.543" data-track-index="8"></audio>
+<audio id="voz-C02" src="assets/voz/beto-2690955af7650593499f.mp3" data-start="4.743" data-duration="5.155" data-track-index="8"></audio>
+<audio id="voz-C03" src="assets/voz/lia-f3967f9fee9f96c59c03.mp3" data-start="10.298" data-duration="4.876" data-track-index="8"></audio>
+<audio id="voz-C04" src="assets/voz/llm-81b978e872186937ba5b.mp3" data-start="16.474" data-duration="6.13" data-track-index="8"></audio>
+<audio id="voz-C05" src="assets/voz/beto-129fa634a8edb8db1f8d.mp3" data-start="25.204" data-duration="1.347" data-track-index="8"></audio>
+<audio id="voz-C06" src="assets/voz/llm-5dbb68f9a229d2fce6bb.mp3" data-start="26.951" data-duration="7.895" data-track-index="8"></audio>
+<audio id="voz-C07" src="assets/voz/lia-3115e40825b1a245248f.mp3" data-start="37.446" data-duration="1.672" data-track-index="8"></audio>
+<audio id="voz-C08" src="assets/voz/llm-8b9e7c84bdb738769182.mp3" data-start="39.518" data-duration="4.783" data-track-index="8"></audio>
+<audio id="voz-C09" src="assets/voz/beto-fadde82c2154998871b5.mp3" data-start="46.901" data-duration="4.365" data-track-index="8"></audio>
+<audio id="voz-C10" src="assets/voz/llm-5dcd5a5ae99c320051d3.mp3" data-start="51.966" data-duration="5.619" data-track-index="8"></audio>
+<audio id="voz-C11" src="assets/voz/lia-13e321abd4c2f68a37a8.mp3" data-start="59.985" data-duration="1.161" data-track-index="8"></audio>
+<audio id="voz-C12" src="assets/voz/llm-9411eb11b9761d75ff8c.mp3" data-start="61.546" data-duration="7.848" data-track-index="8"></audio>
+<audio id="voz-C13" src="assets/voz/llm-cd0cdef403007fa11d62.mp3" data-start="72.094" data-duration="4.346" data-track-index="8"></audio>
+<audio id="voz-C14" src="assets/voz/llm-d90207026609cc5b5b1d.mp3" data-start="77.24" data-duration="2.926" data-track-index="8"></audio>
+<audio id="sfx-000" src="assets/sfx/pop.mp3" data-start="0.8" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-001" src="assets/sfx/pop.mp3" data-start="0.94" data-duration="0.18" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-002" src="assets/sfx/pop.mp3" data-start="3.26" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-003" src="assets/sfx/pop.mp3" data-start="4.743" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-004" src="assets/sfx/snap.mp3" data-start="6.003" data-duration="0.08" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-005" src="assets/sfx/bip.mp3" data-start="7.023" data-duration="0.5" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-006" src="assets/sfx/pop.mp3" data-start="10.298" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-007" src="assets/sfx/whoosh.mp3" data-start="13.498" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-008" src="assets/sfx/pop.mp3" data-start="16.834" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-009" src="assets/sfx/whoosh.mp3" data-start="17.594" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-010" src="assets/sfx/erro.mp3" data-start="18.714" data-duration="0.62" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-011" src="assets/sfx/imprime.mp3" data-start="21.454" data-duration="1.0" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-012" src="assets/sfx/ding.mp3" data-start="22.254" data-duration="0.9" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-013" src="assets/sfx/whoosh.mp3" data-start="27.311" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-014" src="assets/sfx/snap.mp3" data-start="28.731" data-duration="0.08" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-015" src="assets/sfx/pop.mp3" data-start="29.571" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-016" src="assets/sfx/whoosh.mp3" data-start="30.491" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-017" src="assets/sfx/sino.mp3" data-start="31.551" data-duration="1.2" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-018" src="assets/sfx/whoosh.mp3" data-start="32.451" data-duration="0.45" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-019" src="assets/sfx/pop.mp3" data-start="33.791" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-020" src="assets/sfx/ding.mp3" data-start="34.671" data-duration="0.9" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-021" src="assets/sfx/pop.mp3" data-start="39.518" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-022" src="assets/sfx/whoosh.mp3" data-start="41.138" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-023" src="assets/sfx/sino.mp3" data-start="42.918" data-duration="1.2" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-024" src="assets/sfx/ding.mp3" data-start="43.918" data-duration="0.9" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-025" src="assets/sfx/snap.mp3" data-start="47.561" data-duration="0.08" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-026" src="assets/sfx/erro.mp3" data-start="49.121" data-duration="0.62" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-027" src="assets/sfx/erro.mp3" data-start="49.701" data-duration="0.62" data-track-index="6" data-volume="0.7"></audio>
+<audio id="sfx-028" src="assets/sfx/erro.mp3" data-start="50.341" data-duration="0.62" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-029" src="assets/sfx/whoosh.mp3" data-start="52.066" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-030" src="assets/sfx/ding.mp3" data-start="56.506" data-duration="0.9" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-031" src="assets/sfx/whoosh.mp3" data-start="62.346" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-032" src="assets/sfx/sino.mp3" data-start="65.686" data-duration="1.2" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-033" src="assets/sfx/ding.mp3" data-start="68.606" data-duration="0.9" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-034" src="assets/sfx/whoosh.mp3" data-start="72.194" data-duration="0.45" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-035" src="assets/sfx/pop.mp3" data-start="75.134" data-duration="0.18" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-036" src="assets/sfx/tada.mp3" data-start="75.954" data-duration="1.6" data-track-index="7" data-volume="0.7"></audio>
+<audio id="sfx-037" src="assets/sfx/whoosh.mp3" data-start="77.4" data-duration="0.45" data-track-index="6" data-volume="0.7"></audio>
+</div>
+<script>
+  // A cena 3D é desenhada pelo hf-seek (scene.js); a linha do tempo GSAP só registra a composição.
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+<script type="module" src="assets/scene.js"></script>
+</body>
+</html>

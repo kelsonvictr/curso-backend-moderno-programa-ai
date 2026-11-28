@@ -1,8 +1,12 @@
 CAP 05 — A BIBLIOTECA VAI PARA A NUVEM (AWS SERVERLESS)
 =========================================================================
-O agente escreve o código. O aluno DESENHA antes (draw.io), dá o PUSH, clica no CONSOLE e CONFERE.
+O agente escreve o código. O aluno DESENHA antes (liga as peças no mapa da página), dá o PUSH, clica
+no CONSOLE e CONFERE. Não há mais draw.io em sala (28/11): o desenho é tocar em duas peças para ligá-las.
 Cada ponto de construção: 📖 conceito → 💡 ideia + regra → ✏️ desenha → 🤖 prompt → 🔎 confere →
 ▶️ push → ✅ prova (console) → 🧠 1 quiz → 👀 Travou? (com ZIP).
+MAPA DE LIGAR: as ligações dos passos anteriores já vêm desenhadas; as do passo ficam salvas no
+navegador do aluno. Ligação errada treme e explica (ex.: notebook → AWS, Vercel → API, porta → banco):
+mande a turma ERRAR de propósito nessas três. Botão "↺ Refazer este passo" limpa só o passo.
 Projeto: Biblioteca do Bairro. Java 21 puro, Serverless Framework v3, us-east-1, conta de cada aluno.
 SEM AWS CLI (decisão 14/11): tudo de AWS no console web. A chave vai só para os Secrets do GitHub e
 todo deploy sai do Actions. Por isso a esteira (05) vem logo depois da receita (04).
@@ -22,15 +26,19 @@ NA VÉSPERA (mande no grupo)
 UMA TARDE (apertado; ver o plano de dois sábados abaixo)
 13:30 (10)  01 História da Dona Marta + mapa da tarde (clique Conta vazia → Página).
 13:40 (20)  02 Bancada: console em us-east-1, budget US$ 5, java -version, repo PRIVADO, ZIP inicial,
-            ler as regras 1 e 2 do AGENTS.md, primeiro desenho (notebook + região vazia).
-14:00 (20)  03 Serverless: Lambda Python no console, Test, ler Billed/Init Duration.
+            ler as regras 1 e 2 do AGENTS.md, primeira ligação no mapa (notebook → GitHub: git push).
+14:00 (30)  03 Serverless, do começo (para quem nunca viu nuvem): servidor → nuvem → 🧱 torre 3D
+            "quem cuida de quê" (clique nos 3 jeitos: 6, 4 e 1 camadas) → 📖 conceito → evento/função/
+            resposta → 🌙 "um dia na Biblioteca" (peça a previsão, mande 2 pedidos seguidos para ver a
+            partida a frio, depois "Simular o dia inteiro": 24 h cobradas × 250 ms) →
+            Lambda Python no console, Test, ler Billed/Init Duration.
             Pergunte: "quantos cliques foram? refaz igual na conta do colega?". NÃO apagar a ola-console.
-14:20 (25)  04 IaC: desenha → Prompt 1 → lê o serverless.yml com a tabela → push →
+14:30 (20)  04 IaC: liga no mapa (peças tracejadas = só no papel) → Prompt 1 → lê o serverless.yml com a tabela → push →
             CloudFormation VAZIO: "receita não é bolo; quem executa?".
-14:45 (35)  05 CI/CD: IAM no console (usuário + access key) → cola direto nos Secrets → Prompt 2 →
+14:50 (30)  05 CI/CD: 🏭 esteira 3D (um push normal; depois marque o teste quebrado) → IAM no console (usuário + access key) → cola direto nos Secrets → Prompt 2 →
             push → aba Actions → endereço no log → /ola → 11 recursos → quebra teste, vermelho.
 15:20 (15)  ☕
-15:35 (35)  06 DynamoDB: desenha (PutItem/Scan nas setas) → Prompt 3 → confere o bloco iam →
+15:35 (35)  06 DynamoDB: liga no mapa (PutItem/Scan nas setas) → Prompt 3 → confere o bloco iam →
             testes (5 verdes) → push → POST no Insomnia → item no console.
 16:10 (35)  07 Página: Prompt 4 → push → Vercel (Root Directory = frontend) → ERRO de CORS no F12 →
             Prompt 5 → push → funciona. Abra no celular.
@@ -41,12 +49,12 @@ UMA TARDE (apertado; ver o plano de dois sábados abaixo)
 casa        09 Desafio DELETE /livros/{id} (um push recria o sistema; o endereço da API muda).
 
 DOIS SÁBADOS (recomendado para turma mista com conta real)
-  Sábado A: 01 a 05. Termina com a esteira verde e o /ola no ar. Casa: desenho exportado no README.
+  Sábado A: 01 a 05. Termina com a esteira verde e o /ola no ar. Casa: print do mapa no README.
   Sábado B: revisão do desenho (10 min) → 06 a 12, com o desafio 09 em sala.
 
-VÍDEOS 8-BIT (PLAY no topo do ponto, antes do 📖 conceito; sem autoplay, com som)
-  03 "O servidor que dorme" (serverless, 1 min 13 s) · 04 "A receita da infra" (IaC, 1 min 15 s) ·
-  05 "A esteira" (CI/CD, 1 min 7 s). Arquivos em video/. Atrasou? Pule o vídeo: o 📖 conceito cobre
+VÍDEOS "PEÇA POR PEÇA" (diorama 3D, o estilo do Fullstack; PLAY no topo do ponto; sem autoplay, com som)
+  03 "O servidor que dorme" (serverless, 1 min 22 s) · 04 "A receita da infra" (IaC, 1 min 23 s) ·
+  05 "A esteira" (CI/CD, 1 min 18 s). Arquivos em video/pecas-*.mp4 (os 8-bit antigos seguem na pasta, fora da página). Atrasou? Pule o vídeo: o 📖 conceito cobre
   o mesmo conteúdo. A transcrição fica recolhida embaixo de cada player.
 
 SE ATRASAR
@@ -76,7 +84,8 @@ SE ALGO DER ERRADO
 NÚMEROS DO GABARITO (validados sem AWS em 14/11/2026)
   ato2 (04) e ato3 (05): 1 teste, 11 recursos · ato4 (06) e ato5 (07): 5 testes, 24 recursos · jar 13,4 MB.
   Serverless 3.40.0. ZIPs: apoio/biblioteca-serverless-{inicio,ato2,ato3,ato4,ato5}.zip.
-  Desenho pronto (gabarito por estágio, para projetar): apoio/arquitetura-biblioteca.drawio.
+  Desenho para projetar: o mapa do ponto 01 (botões por estágio). Quem quiser editar o desenho
+  fora da página: apoio/arquitetura-biblioteca.drawio (não é mais usado em sala).
 
 CINCO FRASES
   Serverless: sem pedido, sem custo.

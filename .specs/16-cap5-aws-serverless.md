@@ -97,3 +97,43 @@ os `voz/roteiro.json` (a transcrição da página e a voz saem da mesma lista).
   regenerada: players nos pontos 03, 04 e 07, antes do 📖 conceito, sem autoplay, 720 px.
 - Para refazer um vídeo: edite `FALAS_*` → `gerar_roteiros.py` → vozes só da fala mudada → `montar.sh`
   → preview → `publicar.py` → `montar_index.py`.
+
+## Reforço de 28/11/2026: mapa de ligar, máquinas 3D e vídeos "peça por peça"
+Pedido do professor: "está legal mas queria melhor": vídeos no estilo do Fullstack (as caixinhas),
+animações 3D bem didáticas, o pessoal desenhar a arquitetura "apenas ligando as coisas, como no
+primeiro cap do Fullstack novo no ClassContent", e algo mais elaborado para iniciantes entenderem
+serverless, "sem mudar muito, apenas melhorar". Os 12 pontos e a ordem não mudaram.
+
+| Tema | Decisão | Por quê |
+|---|---|---|
+| Desenho | **Mapa de ligar** na própria página (`.mapa-nuvem`, `cap5.js`): tocar em duas peças liga; cada ligação responde a uma pista; estágios 0–6 (6 = desafio). O draw.io saiu da sala; o `.drawio` de `apoio/` virou extra na tarefa de casa | Pedido explícito. Substitui a decisão "draw.io em todos os atos" de 12/11 |
+| Um desenho só | O mapa vivo (`#tpl-mapa-nuvem`) foi absorvido: ponto 01 = modo `vitrine` (botões por estágio), ponto 12 = modo `fixo` | Dois desenhos diferentes da mesma arquitetura confundiriam |
+| Armadilhas | Ligação errada comum tem resposta própria (notebook → AWS, GitHub → porta no estágio 2, porta → banco, ola → banco, Vercel → API) | É onde o iniciante erra o modelo mental; o erro vira conteúdo |
+| CloudFormation no mapa | Peça própria a partir do estágio 3; o GitHub liga nela | O aluno abre o CloudFormation no console três vezes (vazio, 11 recursos, apagar) |
+| Estado | `localStorage` `cap05:mapa`; ligações de passos anteriores já vêm desenhadas | Quem pulou um passo não fica travado |
+| Serverless do zero (ponto 03) | Degraus servidor → nuvem → "quem cuida de quê"; evento → função → resposta; vocabulário; limite ("não serve para tudo") | Turma mista: quem nunca viu nuvem precisa do chão antes do conceito |
+| Máquinas 3D | CSS `preserve-3d`, sem biblioteca, sem autostart: 🧱 torre (6 camadas × 3 jeitos de hospedar), 🌙 um dia na Biblioteca (servidor 24 h × função, partida a frio, dia de 40 visitas), 🏭 esteira (push passo a passo, teste quebrado para antes de publicar) | Padrão das máquinas da Aula 01 do Fullstack no ClassContent |
+| Vídeos | Refeitos no motor "peça por peça" (diorama 3D), **reaproveitando as vozes dos 8-bit** (mesmo elenco e ids), sem geração paga; trechos de linguagem de jogo cortados do áudio | Pedido explícito; custo zero de voz |
+
+Não provado neste reforço: nenhum deploy real continua valendo (ver acima). Os números da máquina
+"um dia" são ilustração (85 ms de partida a frio e 2 ms de execução, tirados do exemplo de saída do
+botão Test da página). **A conferir numa conta real:** desde agosto de 2025 a AWS passou a cobrar a
+fase de inicialização da Lambda; a linha `Billed Duration: 2 ms` com `Init Duration: 85.10 ms` do
+exemplo do ponto 03 pode aparecer diferente no console.
+Tempo: o ponto 03 cresceu ~10 min; o mapa de ligar é mais rápido que o draw.io nos pontos 04–07
+(cronograma refeito no professor.txt, intervalo mantido às 15:20).
+
+### Vídeos "peça por peça" (publicados em 28/11/2026)
+`video/pecas-serverless.mp4` (81,8 s, ponto 03), `pecas-iac.mp4` (82,9 s, ponto 04) e `pecas-cicd.mp4`
+(77,7 s, ponto 05), cada um com `-capa.jpg`. Fonte em `tooling/cap05-aws-serverless/video-pecas/`
+(`scripts/gerar.py` com `vozes`, `montar` e `--ensaio`; `scripts/cena-nuvem.js`; `scripts/renderizar.py`;
+motor, rodapé e `comum/` copiados do Fullstack do ClassContent).
+- **Vozes:** nenhuma geração nova. Os clipes dos 8-bit foram reaproveitados e os trechos "Mundo cinco,
+  fase N." e "Fase completa!" cortados com ffmpeg pelos tempos de palavra. A assinatura final ("Na
+  Programa AI, a gente monta peça por peça.") é um clipe já pago do Cap 14 do Fullstack (`comum/voz-fim/`).
+- **Conferido:** `hyperframes check` nos três, transcrição whisper do áudio final batendo com as falas,
+  oito quadros por vídeo e as três capas. **Não conferido:** reprodução contínua do começo ao fim; e a
+  transcrição não foi repetida depois do último ajuste de câmera em IaC e CI/CD (a voz não mudou).
+- DynamoDB não aparece nos vídeos (nenhuma fala trata dele). As listas `FALAS_*` do montar_index.py
+  espelham estes vídeos; o `gerar_roteiros.py` é dos 8-bit e não deve ser rodado sem necessidade.
+- Os MP4 8-bit e as pastas `video-*` antigas continuam no disco, fora da página.

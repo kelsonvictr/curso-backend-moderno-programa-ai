@@ -261,7 +261,7 @@ passo a passo. Cada estado deve responder: **antes, ação, depois, como provar 
 - `capitulos/05-aws-serverless/`; contrato em `.specs/16-cap5-aws-serverless.md`. Lambda + API Gateway +
   DynamoDB com **Serverless Framework v3** (não SAM, não v4), Java 21 puro, front sem build na Vercel,
   deploy pelo GitHub Actions com access key nos Secrets. Conta real de cada aluno, `us-east-1`.
-- **Aqui o agente escreve o código** (pedido do professor): o aluno desenha no draw.io antes de cada
+- **Aqui o agente escreve o código** (pedido do professor): o aluno desenha (liga as peças no mapa) antes de cada
   passo, roda os comandos de nuvem e confere. Formato da página continua o Fullstack/Iniciantes; cada
   ponto de construção tem 📖 conceito → 💡 ideia → ✏️ desenhe → 🤖 prompt → 🔎 confira → ▶️ → ✅ → 🧠.
 - Fonte: `tooling/cap05-aws-serverless/referencia/` (estado final) + `atos/` (serverless.yml por ato).
@@ -271,10 +271,17 @@ passo a passo. Cada estado deve responder: **antes, ação, depois, como provar 
 - Manter 12 pontos do HTML, professor.txt e professor-resolucoes.txt sincronizados. Sem links dos TXTs.
 - **Nunca rode deploy na conta do professor sem ele pedir.** As saídas de deploy/console/Vercel/Actions
   na página são formato esperado até alguém fazer o roteiro numa conta real (ver "O que NÃO foi provado").
-- O mapa vivo (`#tpl-mapa-nuvem`, `cap5.js`) é o gabarito do desenho do aluno em cada estágio (0–5).
+- **Desde 28/11/2026 o desenho é o mapa de ligar** (`.mapa-nuvem` em `cap5.js`, modos `ligar`, `vitrine`,
+  `fixo`; estágios 0–6; peças, ligações, pistas e armadilhas no topo do script). O aluno toca em duas
+  peças para ligá-las; o draw.io saiu da sala (o `.drawio` de `apoio/` ficou como extra). Componente
+  `ligue(estagio, texto)` no montar_index.py. Estado em `localStorage` (`cap05:mapa`).
+- Máquinas 3D em CSS `preserve-3d` (classe `.maq`, `cubo()` em `cap5.js`), sem biblioteca e sem
+  autostart: 🧱 torre "quem cuida de quê" e 🌙 "um dia na Biblioteca" no ponto 03, 🏭 esteira no 05.
 - **Sem AWS CLI (14/11):** tudo de AWS no console web; a chave vai só para os Secrets e todo deploy sai
   do Actions. Ordem: 04 IaC (CloudFormation vazio) → 05 CI/CD → ☕ → 06 DynamoDB → 07 Página.
-- Vídeos 8-bit publicados (`video-servidor-que-dorme`, `video-receita-da-infra`, `video-esteira`, pontos
-  03/04/05). Falas em `FALAS_*` do montar_index.py; `gerar_roteiros.py` escreve os roteiros. A função
-  `video()` só inclui o player quando o `.mp4` existe em `video/`.
+- Vídeos: desde 28/11/2026 no estilo "peça por peça" (diorama 3D, motor do Fullstack), em
+  `tooling/cap05-aws-serverless/video-pecas/`, publicados como `video/pecas-{serverless,iac,cicd}.mp4`
+  nos pontos 03/04/05, reaproveitando as vozes dos 8-bit (sem geração nova). Os 8-bit antigos
+  (`video-servidor-que-dorme`, `video-receita-da-infra`, `video-esteira`) ficaram no disco, fora da página.
+  Falas em `FALAS_*` do montar_index.py. A função `video()` só inclui o player quando o `.mp4` existe.
 

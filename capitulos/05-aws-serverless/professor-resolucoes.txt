@@ -9,16 +9,27 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
 
 [02] Conferir a bancada
   Critérios: console em us-east-1, plano Free, budget de US$ 5; java -version 21; repositório
-  PRIVADO; docs/arquitetura.drawio existe e tem notebook + região vazia. Ninguém instala AWS CLI,
+  PRIVADO; primeira ligação do mapa feita (notebook → GitHub: git push). Ninguém instala AWS CLI,
   Node ou Serverless: tudo de AWS é console, e quem publica é o GitHub Actions.
   Regras 1 e 2 do AGENTS.md: o agente não roda nada de nuvem nem git push, e não toca em chave.
 
 [03] Serverless: uma função no console
+  🧱 Torre: computador na biblioteca = 6 de 6 camadas com você; servidor alugado (EC2) = 4 (a AWS
+  fica com prédio e máquina); serverless = 1 (só o código). No serverless o "programa sempre ligado"
+  some: quem escuta a internet é o API Gateway. Continuam do aluno: código, permissões e a conta.
+  🌙 Um dia: números de ilustração (85 ms para acordar, 2 ms para responder). Dia inteiro: servidor
+  24 h cobradas (86.400 s) para 80 ms de trabalho; função 250 ms cobrados, 40 pedidos, 2 partidas a
+  frio (8 h e 13 h). Dois pedidos seguidos: o segundo não tem partida a frio.
+  Limite a dizer em voz alta: tráfego constante o dia todo, tarefa acima de 15 min e resposta sempre
+  em poucos ms não combinam com Lambda.
+  Mapa: notebook → ola-console (cliques no console).
   Quiz: custa nada de madrugada (cobrança por chamada e por milissegundo).
   Pergunta oral: "quantos cliques?" → ninguém sabe ao certo. É a deixa para o IaC.
   Init Duration só na primeira chamada = cold start. A ola-console NÃO é apagada agora.
 
 [04] IaC: a mesma função, escrita em arquivo
+  Mapa: API Gateway → ola (GET /ola). GitHub → API Gateway ou → ola responde "ainda não: ninguém
+  executou a receita". É o gancho do ponto 05.
   Critérios do serverless.yml: frameworkVersion '3', runtime java21, us-east-1, stage dev,
   timeout 15, package.artifact apontando para target/biblioteca-serverless.jar, função ola em
   httpApi GET /ola. Gabarito: tooling/cap05-aws-serverless/atos/serverless.ato2.yml (ZIP ato2).
@@ -31,6 +42,10 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   Peça para trocar por httpApi. Outro: o agente oferece instalar a AWS CLI ou rodar o deploy → recusar.
 
 [05] CI/CD: o push publica
+  🏭 Esteira: 5 passos (baixa, testa, gera o jar, pega a chave, publica). Com o 🐛 marcado ela para
+  no passo 2; jar, chave e publicação não rodam; a versão no ar não muda.
+  Mapa: GitHub → CloudFormation (testa e publica). Notebook → qualquer peça da AWS é recusado:
+  a chave não mora no notebook.
   Chave: IAM → usuário deploy-biblioteca, sem console, AdministratorAccess; access key "Application
   running outside AWS"; os dois valores colados direto nos Secrets AWS_ACCESS_KEY_ID e
   AWS_SECRET_ACCESS_KEY (sem .csv, sem arquivo). Só depois clicar em Done na AWS.
@@ -46,6 +61,9 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   mvn no lugar de ./mvnw; esquecer o chmod do mvnw; pôr a chave em "env:" com valor literal.
 
 [06] DynamoDB: os livros ganham memória
+  Mapa: API Gateway → cadastrarLivro (POST /livros), API Gateway → listarLivros (GET /livros),
+  cadastrarLivro → DynamoDB (PutItem), listarLivros → DynamoDB (Scan). Erros que explicam: porta →
+  banco ("quem conversa com a tabela é a função") e ola → banco ("cada função recebe só o que usa").
   Critérios: Action só com dynamodb:PutItem e dynamodb:Scan; Resource = Fn::GetAtt da tabela (ou
   !GetAtt), nunca "*"; BillingMode PAY_PER_REQUEST; chave id (S); TABELA_LIVROS em environment;
   handlers recebem LivroRepositorio pelo construtor; testes com repositório em memória (5 verdes).
@@ -58,6 +76,8 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   chamada: deve ser criado uma vez, no construtor); Spring "para facilitar".
 
 [07] A página na Vercel e o CORS
+  Mapa: navegador → Vercel (carrega a página), navegador → API Gateway (fetch, onde o CORS atua),
+  GitHub → Vercel (publica a página). Erro que explica: Vercel → API ("quem chama a API é o navegador").
   Critérios: frontend/ sem build (index.html, app.js, config.js); API_URL sem /livros e sem barra;
   CORS em provider.httpApi.cors com allowedOrigins = endereço exato da Vercel, sem "*".
   Gabarito: referencia/backend/serverless.yml (linhas do httpApi) e referencia/frontend/ (ZIP ato5).
@@ -80,7 +100,9 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   página + teste. Os que o agente esquece: 3 e 4. Sintoma do 3: 500 e AccessDenied no log.
   Sintoma do 4: funciona no Insomnia, falha na página.
   Aceite 204 ou 200 na resposta. O id vem de evento.getPathParameters().get("id").
-  Critério de processo: desenho atualizado ANTES do prompt, e publicação só pela esteira.
+  Critério de processo: ligações do mapa feitas ANTES do prompt, e publicação só pela esteira.
+  Mapa do desafio: API Gateway → removerLivro (DELETE /livros/{id}) e removerLivro → DynamoDB. O
+  rótulo da segunda é "qual ação do IAM?" de propósito: a resposta (DeleteItem) é do aluno.
 
 [10] O agente revisa a infraestrutura
   Respostas esperadas da revisão: (1) IAM mínimo, sem excesso; (2) nenhum segredo em arquivo;
@@ -98,4 +120,4 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   atualizar config.js. No fim de vez: apagar a access key no IAM e os Secrets no GitHub.
 
 [12] O que você leva
-  Casa: desafio 09, PNG do desenho no README com uma frase por caixa, e desligar.
+  Casa: desafio 09, print do mapa no README (docs/arquitetura.png) com uma frase por caixa, e desligar.

@@ -3,6 +3,10 @@
 
 Uma fonte só: a transcrição da página e o texto falado saem das mesmas listas FALAS_*.
 Uso: python3 tooling/cap05-aws-serverless/gerar_roteiros.py
+
+ATENÇÃO (28/11/2026): este script é dos vídeos 8-bit, que saíram da página. As listas FALAS_* agora
+espelham os vídeos "peça por peça" (video-pecas/scripts/gerar.py). Não rode sem necessidade: ele
+reescreveria os roteiros das pastas video-* antigas com as falas novas.
 """
 from pathlib import Path
 import json

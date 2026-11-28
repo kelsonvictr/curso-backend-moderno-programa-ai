@@ -592,3 +592,14 @@ planejamento com o prof (só `.specs/`, ROADMAP e CLAUDE.md; **nenhum HTML tocad
   por push. Desligar vira S3 Empty + CloudFormation Delete (o `serverless remove` saiu).
 - ZIPs reordenados e revalidados (4/4); setup seção 8 ficou só com conta AWS + Vercel.
 
+
+## 2026-11-28 — Cap 05 reforçado: mapa de ligar, máquinas 3D e vídeos peça por peça
+- **Pedido do professor:** melhorar sem mudar muito: vídeos no estilo do Fullstack ("das caixinhas"),
+  animações 3D didáticas, arquitetura desenhada "apenas ligando as coisas" (como o mapa do curso no
+  material novo do ClassContent) e serverless mais mastigado para iniciantes.
+- **Desenho:** o draw.io saiu da sala. O aluno liga peças no mapa da página; o mapa vivo antigo foi
+  absorvido pelo mesmo componente. Revê a decisão de 12/11 ("draw.io a cada passo").
+- **Ponto 03:** teoria do zero (servidor, nuvem, quem cuida de quê) e duas máquinas 3D; ponto 05 ganhou
+  a esteira 3D. Os 12 pontos, os prompts e os ZIPs seguem os mesmos (só o AGENTS.md cita
+  `docs/arquitetura.png` no lugar do `.drawio`; ZIPs regenerados).
+- **Vídeos:** motor "peça por peça" com as vozes já pagas dos 8-bit. Detalhe em 16-cap5-aws-serverless.md.

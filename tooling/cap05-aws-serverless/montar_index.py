@@ -128,11 +128,16 @@ def ideia(texto, regra):
             f'<p class="regra"><strong>Regra:</strong> {regra}</p></div>')
 
 
-def desenhe(itens, estagio):
-    lis = ''.join(f'<li>{i}</li>' for i in itens)
-    return (f'<div class="desenhe"><h4>✏️ Desenhe antes de pedir</h4><p>No seu <code>docs/arquitetura.drawio</code>, acrescente:</p>'
-            f'<ul>{lis}</ul><p>Salve. Só depois abra o agente.</p>'
-            + toggler('👀 Já desenhou? Compare com este', f'<figure class="mapa-vivo" data-estagio="{estagio}"></figure>') + '</div>')
+def ligue(estagio, texto):
+    """✏️ O desenho do passo: o aluno liga as peças no mapa (cap5.js, .mapa-nuvem em modo ligar)."""
+    return (f'<div class="desenhe"><h4>✏️ Desenhe antes de pedir: ligue as peças</h4><p>{texto}</p>'
+            '<p>Toque numa peça e depois em outra. Cada ligação certa responde a uma pista.</p>'
+            f'<figure class="mapa-nuvem" data-modo="ligar" data-estagio="{estagio}"></figure></div>')
+
+
+def maquina(mid, titulo, sub):
+    """Máquina 3D (cap5.js monta o conteúdo). Nada começa sozinho."""
+    return f'<div class="maq" id="{mid}"><h4>{titulo}</h4><p class="maq-sub">{sub}</p></div>'
 
 
 def confira(itens):
@@ -162,13 +167,13 @@ def tabela(cabecalho, linhas):
 
 
 def video(slug, titulo, duracao, falas):
-    """Só entra na página quando o arquivo existe em video/ (os vídeos dependem de aprovação)."""
+    """Vídeo "peça por peça" (3D). Só entra na página quando o arquivo existe em video/."""
     if not (CAP / f'video/{slug}.mp4').exists():
         return ''
     lis = ''.join(f'<li><strong>{quem}:</strong> {fala}</li>' for quem, fala in falas)
-    return (f'<figure class="video-8bit"><video controls preload="none" playsinline poster="video/{slug}-capa.jpg" width="1920" height="1080">'
+    return (f'<figure class="video-pecas"><video controls preload="none" playsinline poster="video/{slug}-capa.jpg" width="1920" height="1080">'
             f'<source src="video/{slug}.mp4" type="video/mp4">Seu navegador não reproduz vídeo. Use a transcrição abaixo.</video>'
-            f'<figcaption><b>🎮 {titulo}</b> ({duracao}, com som). Aperte play quando a turma estiver pronta.</figcaption>'
+            f'<figcaption><b>🧱 {titulo}</b> ({duracao}, com som). Aperte play quando a turma estiver pronta.</figcaption>'
             f'<details><summary>Transcrição</summary><ol class="transcricao">{lis}</ol></details></figure>')
 
 
@@ -199,18 +204,18 @@ API = 'https://SEU-ID.execute-api.us-east-1.amazonaws.com'
 P01 = '''
 <p>A Dona Marta gostou do programa da biblioteca. Agora quer mais: <strong>cadastrar um livro em casa, pelo celular</strong>, e que os leitores vejam o acervo sem ir até o balcão. O sobrinho coçou a cabeça: “vou ter que deixar um computador ligado dia e noite? E quem cuida dele quando eu viajar?”</p>
 <p>Hoje a resposta é <strong>não</strong>. Você vai colocar a Biblioteca na AWS <strong>sem ligar servidor nenhum</strong>, numa conta que é sua, e sair com um sistema completo: página, API, banco e publicação automática.</p>
-<figure class="mapa-vivo" data-estagio="5" data-interativo></figure>
-<p>O mapa acima é onde vamos chegar. Os botões mostram a ordem: cada peça entra quando a anterior deixa uma dor à vista.</p>
+<figure class="mapa-nuvem" data-modo="vitrine" data-estagio="5"></figure>
+<p>O mapa acima é onde vamos chegar. Os botões mostram a ordem: cada peça entra quando a anterior deixa uma dor à vista. Nos próximos passos ele começa vazio, e <strong>quem liga as peças é você</strong>.</p>
 <div class="route-grid">
 <div class="route-card"><strong>Serverless</strong><p>O código roda quando chamam. Sem pedido, sem custo.</p></div>
 <div class="route-card"><strong>IaC</strong><p>A infraestrutura vira um arquivo de texto no repositório.</p></div>
 <div class="route-card"><strong>CI/CD</strong><p>O push testa e publica. A chave da AWS mora só no cofre do GitHub.</p></div>
 <div class="route-card"><strong>DynamoDB</strong><p>Um banco que também não tem servidor para cuidar.</p></div>
 <div class="route-card"><strong>CORS</strong><p>A regra do navegador que decide quem pode chamar a API.</p></div>
-<div class="route-card"><strong>draw.io</strong><p>O desenho vem antes do código, em todos os passos.</p></div>
+<div class="route-card"><strong>O mapa</strong><p>O desenho vem antes do código: em cada passo, você liga as peças novas.</p></div>
 </div>
 ''' + tip('A frase do dia: desenhe, peça, confira.',
-          'Em cada passo você <strong>desenha</strong> a peça nova no draw.io, <strong>pede</strong> o código ao agente e <strong>confere</strong> o que ele escreveu e o que subiu. Quem dirige a arquitetura é você.')
+          'Em cada passo você <strong>desenha</strong> (liga as peças novas no mapa), <strong>pede</strong> o código ao agente e <strong>confere</strong> o que ele escreveu e o que subiu. Quem dirige a arquitetura é você.')
 
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
 # 02 · A bancada
@@ -239,21 +244,20 @@ git version 2.51.0''')
     + '<p>Abra o <code>AGENTS.md</code> e leia as sete regras em voz alta. As duas primeiras são as que protegem a sua conta:</p>'
     + leitura('AGENTS.md · regras para o agente', esc('\n'.join(ler(REF / 'AGENTS.md').split('\n')[12:16])), '📄 já vem no ZIP')
     + passo('4. O primeiro desenho')
-    + cliques([
-        'Abra <strong>app.diagrams.net</strong> (o draw.io no navegador). Escolha salvar no <strong>dispositivo</strong>.',
-        'Crie um diagrama em branco e salve como <code>arquitetura.drawio</code> dentro da pasta <code>docs/</code> do repositório.',
-        'Desenhe duas coisas: um retângulo com o texto <strong>Meu notebook</strong> e um retângulo grande, tracejado, com o título <strong>AWS · us-east-1</strong>. Deixe o grande vazio.',
-        'Para achar ícones da AWS, digite o nome do serviço na <strong>busca de formas</strong> (canto superior esquerdo): <em>lambda</em>, <em>api gateway</em>, <em>dynamodb</em>.'])
-    + '<figure class="mapa-vivo" data-estagio="0"></figure>'
-    + tip('Por que desenhar antes?', 'Um agente escreve qualquer coisa que você pedir, inclusive a coisa errada. O desenho é o seu plano: se uma caixa ou uma seta não está nele, você ainda não decidiu aquilo.')
+    + '<p>O mapa da Biblioteca começa quase vazio: o seu notebook, o GitHub e uma região da AWS sem nada dentro. Faça a primeira ligação para pegar o jeito.</p>'
+    + ligue(0, 'Você acabou de dar um push. Mostre no mapa o caminho que o código fez.')
+    + tip('Por que desenhar antes?', 'Um agente escreve qualquer coisa que você pedir, inclusive a coisa errada. O desenho é o seu plano: se uma peça ou uma ligação não está nele, você ainda não decidiu aquilo. O mapa fica salvo neste navegador e cresce a cada passo.')
     + toggler('👀 Se algo falhar aqui', '<p><strong>O console mostra outra região (Ohio, São Paulo…):</strong> troque no canto superior direito. Cada região é uma AWS separada: o que você criar em outra não aparece aqui. <strong>A conta ainda está ativando:</strong> pode levar horas; acompanhe em dupla com um colega. <strong><code>java -version</code> mostra 17 ou outra versão:</strong> instale o Java 21 (Setup). <strong>O push pede usuário e senha:</strong> o GitHub não aceita senha no terminal; entre pelo GitHub Desktop ou crie um token, como no Setup.</p>')
 )
 
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
 # 03 · Serverless no console
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
+# As falas são as dos vídeos 8-bit de 12/11 (mesmas vozes), sem a linguagem de jogo, mais a assinatura final.
+FALA_FIM = ('Tico', 'Na Programa AI, a gente monta peça por peça.')
+TITULO_SERVIDOR, DUR_SERVIDOR = 'O servidor que dorme, peça por peça', '1 min 22 s'
 FALAS_SERVIDOR = [
-    ('Tico', 'Mundo cinco, fase um. A Biblioteca do Bairro quer ir para a internet.'),
+    ('Tico', 'A Biblioteca do Bairro quer ir para a internet.'),
     ('Beto', 'Deixa comigo! Comprei um servidor. Vai ficar ligado dia e noite, aqui na sala da Programa AI.'),
     ('Lia', 'Dia e noite? Beto, a biblioteca recebe quarenta visitas por dia.'),
     ('Tico', 'Olha o relógio. Três da manhã. Zero visitas. E o servidor ligado, gastando.'),
@@ -265,22 +269,45 @@ FALAS_SERVIDOR = [
     ('Tico', 'A Amazon. Servidor existe, só não é problema seu. Por isso o nome: serverless.'),
     ('Lia', 'Tem pegadinha?'),
     ('Tico', 'Uma. Quem acorda demora um pouquinho para levantar. O primeiro pedido depois do cochilo é mais lento.'),
-    ('Tico', 'Fase completa! Sem pedido, sem custo: a função só existe enquanto trabalha.'),
+    ('Tico', 'Sem pedido, sem custo: a função só existe enquanto trabalha.'),
+    FALA_FIM,
 ]
 
 P03 = (
-    video('servidor-que-dorme', 'Mundo 5 · Fase 1 · O servidor que dorme', '1 min 13 s', FALAS_SERVIDOR)
+    video('pecas-serverless', TITULO_SERVIDOR, DUR_SERVIDOR, FALAS_SERVIDOR)
+    + passo('🪜 Do começo: o que é um servidor, e o que é a nuvem')
+    + '<ol class="degraus">'
+      '<li><strong>Servidor</strong> é um computador que fica ligado <strong>esperando pedidos</strong> e respondendo. O programa da Biblioteca do Cap 04 rodava no seu notebook: fechou a tampa, sumiu. Para a Dona Marta usar de casa, ele precisa morar numa máquina que nunca desliga.</li>'
+      '<li><strong>Nuvem</strong> é o nome para os computadores <strong>de outra empresa</strong>, alugados pela internet. A AWS (<em>Amazon Web Services</em>) tem prédios cheios deles pelo mundo. Cada conjunto de prédios é uma <strong>região</strong>; a nossa é <code>us-east-1</code>, na Virgínia.</li>'
+      '<li>Alugar não resolve tudo. Uma máquina alugada continua pedindo cuidado, e o aluguel corre <strong>mesmo sem visita</strong>. A pergunta que separa os jeitos de pôr um sistema no ar é: <strong>quem cuida de quê?</strong></li>'
+      '</ol>'
+    + maquina('torre3d', '🧱 Quem cuida de quê?', 'Um sistema no ar é uma pilha de seis camadas. Troque o jeito de hospedar e veja quantas ficam com você.')
     + conceito('Serverless',
-               '<em>Serverless computing</em>; na AWS, o serviço de funções se chama <strong>Lambda</strong> (o modelo é conhecido como <em>FaaS</em>, função como serviço).',
+               '<em>Serverless computing</em> (computação “sem servidor”); na AWS, o serviço de funções se chama <strong>Lambda</strong> (o modelo é conhecido como <em>FaaS</em>, função como serviço).',
                'você entrega <strong>uma função</strong> e diz <strong>que evento a dispara</strong>. A nuvem liga uma máquina só quando o evento chega, roda a função e cobra pelo tempo que ela rodou.',
                'a maior parte dos sistemas passa a maior parte do tempo parada. Um servidor ligado 24 h cobra pelas horas vazias e ainda pede cuidado: atualização, disco, segurança, queda.',
                'o código não tem <code>main</code> nem servidor web subindo. Tem um método que recebe um <strong>evento</strong> e devolve uma <strong>resposta</strong>.',
                'servidor existe, só não é seu. E a função que estava parada demora mais na primeira chamada: é a <strong>partida a frio</strong> (<em>cold start</em>).')
+    + passo('🔬 Uma função por dentro')
+    + '<p>Toda função serverless tem o mesmo formato. Guarde estas três caixas: elas aparecem em todos os passos de hoje.</p>'
+    + '<div class="fluxo-fn">'
+      '<div><strong>📨 Evento</strong><p>O que aconteceu lá fora: chegou um pedido HTTP, alguém apertou o botão Test. Vem como um pacote de dados (JSON).</p></div><span>→</span>'
+      '<div class="meio"><strong>λ Função</strong><p>O seu código. A AWS chama um método combinado, o <em>handler</em>, e entrega o evento a ele.</p></div><span>→</span>'
+      '<div><strong>📤 Resposta</strong><p>O que o handler devolve: um status (200, 201, 400…) e um corpo. Respondeu, a função termina.</p></div>'
+      '</div>'
+    + tabela(['Palavra', 'O que é'], [
+        ('<strong>função</strong>', 'O pedaço de código que você entrega. Não fica rodando: é chamada, responde e termina.'),
+        ('<strong>evento</strong> (gatilho)', 'O acontecimento que faz a AWS chamar a função. Hoje: um pedido HTTP.'),
+        ('<strong>handler</strong>', 'O método que a AWS chama. Recebe o evento, devolve a resposta.'),
+        ('<strong>runtime</strong>', 'A linguagem já instalada na máquina da função: Python no console, Java 21 no projeto.'),
+        ('<strong>partida a frio</strong>', 'O tempo extra da primeira chamada, enquanto a AWS prepara uma máquina para a função.'),
+        ('<strong>tempo cobrado</strong>', 'Os milissegundos em que a função trabalhou. Parada, ela não cobra.')])
+    + maquina('dia3d', '🌙 Um dia na Biblioteca', 'O mesmo dia, visto por um servidor ligado 24 h e por uma função. Mande pedidos, deixe as horas passarem e compare o que cada um cobra.')
     + ideia('A Biblioteca recebe poucas visitas, quase todas à tarde. Em vez de um computador ligado esperando, vamos ter uma função que só existe durante cada pedido.',
             'sem pedido, sem custo.')
+    + tip('Serverless não serve para tudo.', 'Se os pedidos chegam sem parar, o dia inteiro, a máquina ligada pode sair mais barata. Trabalho demorado também não cabe: uma função Lambda é interrompida aos 15 minutos. E quem precisa responder sempre em poucos milissegundos sofre com a partida a frio. Para um acervo de bairro, é o encaixe perfeito.')
     + '<p>Antes de qualquer ferramenta, você vai criar uma função <strong>clicando</strong> no console da AWS, só para sentir o que é. Guarde a sensação dos cliques: ela é o problema do próximo passo.</p>'
-    + desenhe(['Dentro do retângulo da AWS, uma função <strong>Lambda</strong> chamada <code>ola-console</code>.',
-               'Uma anotação ao lado: “criada clicando”.'], 1)
+    + ligue(1, 'A região da AWS ganha a primeira peça: a função <code>ola-console</code>, que você vai criar clicando.')
     + passo('🖱️ 1. Crie a função no console')
     + cliques([
         'Entre em <strong>console.aws.amazon.com</strong>. No canto superior direito, escolha a região <strong>N. Virginia (us-east-1)</strong>.',
@@ -324,8 +351,9 @@ Duration: 1.52 ms   Billed Duration: 2 ms   Memory Size: 128 MB   Init Duration:
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
 # 04 · IaC
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
+TITULO_RECEITA, DUR_RECEITA = 'A receita da infra, peça por peça', '1 min 23 s'
 FALAS_RECEITA = [
-    ('Tico', 'Mundo cinco, fase dois. O Beto montou a nuvem da biblioteca inteira. Clicando.'),
+    ('Tico', 'O Beto montou a nuvem da biblioteca inteira. Clicando.'),
     ('Beto', 'Trinta e sete cliques! Função, porta de entrada, permissão. Ficou uma beleza.'),
     ('Lia', 'Ótimo. Agora faz igual na conta de testes, que a gente vai precisar.'),
     ('Beto', 'Igual? Eu… cliquei em Avançar… depois marquei uma caixinha… ou eram duas?'),
@@ -337,13 +365,15 @@ FALAS_RECEITA = [
     ('Lia', 'E se alguém mudar a receita?'),
     ('Tico', 'Fica no histórico do Git: quem mudou, quando e por quê. Dá até para revisar antes.'),
     ('Beto', 'Então eu posso apagar tudo sem medo?'),
-    ('Tico', 'Pode. Um comando apaga, outro recria. Fase completa! Infra escrita se refaz; infra clicada se perde.'),
+    ('Tico', 'Pode. Um comando apaga, outro recria.'),
+    ('Tico', 'Infra escrita se refaz; infra clicada se perde.'),
+    FALA_FIM,
 ]
 
 PROMPT_1 = '''
 [CONTEXTO]
 Leia o AGENTS.md. O repositório só tem as regras e o Maven Wrapper em backend/.
-No meu desenho (docs/arquitetura.drawio), o API Gateway recebe GET /ola e chama uma função Lambda.
+No meu desenho da arquitetura, o API Gateway recebe GET /ola e chama uma função Lambda.
 
 [TAREFA]
 Crie em backend/:
@@ -366,7 +396,7 @@ Antes de criar arquivos, mostre o plano em até 6 linhas e espere o meu OK.
 '''
 
 P04 = (
-    video('receita-da-infra', 'Mundo 5 · Fase 2 · A receita da infra', '1 min 15 s', FALAS_RECEITA)
+    video('pecas-iac', TITULO_RECEITA, DUR_RECEITA, FALAS_RECEITA)
     + conceito('Infraestrutura como código',
                '<em>Infrastructure as Code</em> (IaC). Aqui a ferramenta é o <strong>Serverless Framework</strong>, que por baixo usa o <strong>CloudFormation</strong> da AWS.',
                'você <strong>descreve num arquivo</strong> o que deve existir na nuvem. Uma ferramenta compara o arquivo com o que existe e cria, muda ou apaga até os dois baterem.',
@@ -375,9 +405,7 @@ P04 = (
                'o arquivo só manda no que <strong>ele</strong> criou. O que foi clicado por fora fica invisível para a ferramenta, e mexer no console no que o arquivo criou faz os dois divergirem.')
     + ideia('A <code>ola-console</code> existe, mas só você sabe como ela foi feita. Vamos descrever a mesma função, agora em Java, num arquivo que qualquer pessoa (ou máquina) consegue executar.',
             'se está na nuvem, está escrito no repositório.')
-    + desenhe(['Um <strong>API Gateway</strong> dentro da AWS: é a porta HTTP, quem recebe o pedido da internet.',
-               'Uma função <strong>Lambda</strong> chamada <code>ola</code>, com uma seta do API Gateway para ela e o texto <code>GET /ola</code>.',
-               'Fora da AWS, o <strong>GitHub</strong> (o repositório) e uma seta do notebook até ele: <code>git push</code>. <strong>Não</strong> ligue o GitHub à AWS ainda: por enquanto ninguém publica.'], 2)
+    + ligue(2, 'A receita vai descrever duas peças: o <strong>API Gateway</strong> (a porta HTTP, quem recebe o pedido da internet) e a função <code>ola</code>. Elas aparecem tracejadas: estão no papel, ainda não no ar. Experimente também ligar o GitHub a elas e leia o que o mapa responde.')
     + passo('🤖 1. Peça ao agente')
     + '<p>Abra o agente no terminal, dentro da pasta do repositório, e cole o prompt. Ele vai mostrar um plano e parar. Leia o plano antes de dar o OK.</p>'
     + prompt('Prompt 1 · a função e a infraestrutura dela', PROMPT_1)
@@ -415,8 +443,9 @@ P04 = (
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
 # 05 · CI/CD (vem antes do banco: a chave só existe nos Secrets do GitHub)
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
+TITULO_ESTEIRA, DUR_ESTEIRA = 'A esteira, peça por peça', '1 min 18 s'
 FALAS_ESTEIRA = [
-    ('Tico', 'Mundo cinco, fase três. Sexta-feira, seis da tarde. O Beto vai publicar.'),
+    ('Tico', 'Sexta-feira, seis da tarde. O Beto vai publicar.'),
     ('Beto', 'É rapidinho! Rodo o comando aqui no meu notebook e pronto.'),
     ('Lia', 'Você rodou os testes antes?'),
     ('Beto', 'Rodei… ontem. Acho.'),
@@ -429,7 +458,8 @@ FALAS_ESTEIRA = [
     ('Tico', 'A esteira para. Nada vai para o ar, e o que estava funcionando continua funcionando.'),
     ('Beto', 'E a chave da nuvem? A esteira precisa dela.'),
     ('Tico', 'Fica num cofre do repositório. A esteira usa sem mostrar. Nem o professor Kelson vê.'),
-    ('Tico', 'Fase completa! Quem publica é a esteira, e ela só publica o que passou no teste.'),
+    ('Tico', 'Quem publica é a esteira, e ela só publica o que passou no teste.'),
+    FALA_FIM,
 ]
 
 PROMPT_5 = '''
@@ -456,7 +486,7 @@ Mostre o arquivo e diga em que passo a esteira para se um teste falhar.
 '''
 
 P_CICD = (
-    video('esteira', 'Mundo 5 · Fase 3 · A esteira', '1 min 7 s', FALAS_ESTEIRA)
+    video('pecas-cicd', TITULO_ESTEIRA, DUR_ESTEIRA, FALAS_ESTEIRA)
     + conceito('CI/CD',
                '<em>Continuous Integration</em> e <em>Continuous Delivery</em>: integração contínua e entrega contínua. A ferramenta aqui é o <strong>GitHub Actions</strong>.',
                '<strong>CI:</strong> a cada mudança enviada, uma máquina limpa baixa o código, compila e roda os testes. <strong>CD:</strong> se passou, a mesma máquina publica. O roteiro inteiro é um arquivo no repositório.',
@@ -471,9 +501,8 @@ P_CICD = (
         ('<strong>runner</strong>', 'A máquina emprestada pelo GitHub. Nasce limpa e some no fim.'),
         ('<strong>job</strong> e <strong>step</strong>', 'O trabalho e cada passo dele, em ordem. Falhou um, os seguintes não rodam.'),
         ('<strong>secret</strong>', 'Um valor guardado no cofre do repositório, entregue ao runner só na hora.')])
-    + desenhe(['No GitHub, escreva <strong>Actions</strong> ao lado de “repositório” e um cadeado com a palavra <em>Secrets</em>: é lá que a chave mora.',
-               'Uma seta do GitHub para a AWS: “Actions: testa e publica”.',
-               'Repare no notebook: ele só tem a seta <code>git push</code>. Nenhuma seta sai dele para a AWS.'], 3)
+    + maquina('esteira3d', '🏭 A esteira, passo a passo', 'Dê um push e avance um passo por vez. Depois marque o teste quebrado e descubra até onde o pacote chega.')
+    + ligue(3, 'Entra em cena o <strong>CloudFormation</strong>, o serviço da AWS que monta o que a receita pede. Quem manda ele trabalhar? Tente também ligar o notebook à AWS e leia a resposta.')
     + passo('🔑 1. Crie a chave da esteira (você, no console da AWS)')
     + cliques([
         'No console, busque <strong>IAM</strong> e abra <strong>Users</strong> (Usuários) → <strong>Create user</strong>.',
@@ -569,9 +598,7 @@ P_DYNAMO = (
              'ler a tabela inteira (<code>Scan</code>) serve para um acervo de bairro, não para milhões de itens. E permissão larga (<code>*</code>) “para não dar erro” é como entregar a chave do prédio para quem só precisava de uma sala.')
     + ideia('A função não guarda nada entre uma chamada e outra: ela nasce, responde e some. A memória da Biblioteca precisa morar fora dela, numa tabela. E a função só recebe as duas ações que usa: gravar e listar.',
             'cada função recebe só o que usa.')
-    + desenhe(['Duas funções <strong>Lambda</strong> novas: <code>cadastrarLivro</code> (<code>POST /livros</code>) e <code>listarLivros</code> (<code>GET /livros</code>), ligadas ao API Gateway.',
-               'Uma tabela <strong>DynamoDB</strong> chamada <code>livros</code>, com setas das duas funções até ela.',
-               'Em cima das setas, o que cada uma pode fazer: <code>PutItem</code> e <code>Scan</code>. É o IAM no desenho.'], 4)
+    + ligue(4, 'Duas funções novas e uma tabela. São quatro ligações; nas duas que chegam à tabela, o rótulo é a <strong>única ação</strong> que aquela função vai poder fazer. É o IAM no desenho.')
     + passo('🤖 1. Peça ao agente')
     + prompt('Prompt 3 · os livros e a tabela', PROMPT_2)
     + passo('🔎 2. Confira o que ele escreveu')
@@ -674,10 +701,7 @@ P_FRONT = (
              'a saída preguiçosa é liberar <code>*</code>, qualquer origem. Libere só o endereço do seu site.')
     + ideia('Até agora só usa a Biblioteca quem sabe montar um pedido HTTP. Vamos dar uma página a ela, publicada na Vercel. Página e API moram em endereços diferentes, então o navegador vai barrar a conversa até a API autorizar.',
             'quem bloqueia é o navegador; quem libera é a API.')
-    + desenhe(['Fora da AWS, um <strong>Navegador</strong> (a Dona Marta) e a <strong>Vercel</strong>, que guarda a página.',
-               'Uma seta do navegador para a Vercel: “carrega a página”.',
-               'Uma seta do navegador <strong>direto</strong> para o API Gateway: “fetch”. A Vercel não fica no meio do caminho dos dados.',
-               'Uma seta do GitHub para a Vercel: “publica a página”. Um push, duas esteiras.'], 5)
+    + ligue(5, 'Fora da AWS entram o <strong>navegador</strong> da Dona Marta e a <strong>Vercel</strong>, que guarda a página. São três ligações. Atenção a quem chama a API: experimente ligar a Vercel ao API Gateway.')
     + passo('🤖 1. Peça a página ao agente')
     + prompt('Prompt 4 · a página', PROMPT_3)
     + '<p>Confira o <code>config.js</code>: o endereço da API está lá, à vista, e vai para o repositório. Tudo bem: <strong>endereço não é segredo</strong>. Segredo é chave.</p>'
@@ -736,11 +760,12 @@ P08 = '''
 P09 = (
     '<p>A Dona Marta cadastrou um livro errado e quer <strong>apagar</strong>. Faça sozinho, do desenho ao ar, sem rodar <code>serverless deploy</code>: quem publica agora é a esteira.</p>'
     + '<div class="checkpoints">'
-      '<div class="checkpoint"><div class="checkpoint-mark">1</div><div><h4>Desenhe</h4><p>Uma função nova, <code>removerLivro</code>, em <code>DELETE /livros/{id}</code>, com a seta até a tabela e o nome da ação que ela precisa.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">1</div><div><h4>Desenhe</h4><p>Ligue no mapa abaixo a função nova, <code>removerLivro</code>. A ligação até a tabela não diz o nome da ação do IAM: descobrir qual é faz parte do desafio.</p></div></div>'
       '<div class="checkpoint"><div class="checkpoint-mark">2</div><div><h4>Escreva o prompt</h4><p>Nos cinco blocos: contexto, tarefa, limites, evidência, pausa. Peça também o botão “remover” na página.</p></div></div>'
       '<div class="checkpoint"><div class="checkpoint-mark">3</div><div><h4>Confira antes do push</h4><p>Antes de aceitar, responda: <strong>em quantos lugares</strong> o agente precisou mexer para um <code>DELETE</code> funcionar da página até a tabela?</p></div></div>'
       '<div class="checkpoint"><div class="checkpoint-mark">4</div><div><h4>Publique pela esteira</h4><p>Push, aba Actions verde, e remova um livro pela página.</p></div></div>'
       '</div>'
+    + '<figure class="mapa-nuvem" data-modo="ligar" data-estagio="6"></figure>'
     + toggler('👀 Os lugares que precisam mudar', '<p>São <strong>cinco</strong>, e um agente costuma esquecer um dos três últimos:</p><ol><li>O handler novo e o método <code>remover</code> no contrato e no repositório.</li><li>A função e a rota <code>DELETE /livros/{id}</code> no <code>serverless.yml</code>.</li><li><strong>IAM:</strong> a ação <code>dynamodb:DeleteItem</code>. Sem ela, 500 com <em>AccessDenied</em> no log.</li><li><strong>CORS:</strong> <code>DELETE</code> em <code>allowedMethods</code>. Sem ele, funciona no Insomnia e falha na página.</li><li>O botão na página e um teste para o handler.</li></ol><p>Repare: os itens 3 e 4 são exatamente os dois “asteriscos” do BugZilla. Com <code>*</code> o desafio funcionaria de primeira, e você não teria percebido o que liberou.</p>')
 )
 
@@ -815,44 +840,16 @@ P12 = '''
 <div class="route-card"><strong>A frase do dia</strong><p>Desenhe, peça, confira.</p></div>
 </div>
 <p>Você saiu de uma conta vazia para um sistema completo, e sabe desenhá-lo de cabeça:</p>
-<figure class="mapa-vivo" data-estagio="5"></figure>
+<figure class="mapa-nuvem" data-modo="fixo" data-estagio="5"></figure>
 <h3 class="passo">🏠 Para casa</h3>
 <ol class="cliques">
 <li>Termine o desafio do <code>DELETE</code>, publicando só pela esteira.</li>
-<li>No draw.io: <strong>Arquivo → Exportar como → PNG</strong>, salve em <code>docs/arquitetura.png</code> e mostre o desenho no <code>README.md</code>. Repositório com desenho vale por dez sem.</li>
+<li>Tire um print do mapa completo acima, salve em <code>docs/arquitetura.png</code> e mostre o desenho no <code>README.md</code>. Repositório com desenho vale por dez sem. Quer editar o desenho? O <a href="apoio/arquitetura-biblioteca.drawio" download>arquitetura-biblioteca.drawio</a> abre em app.diagrams.net.</li>
 <li>Escreva no README, com as suas palavras, uma frase para cada caixa do desenho: o que ela faz e por que está ali.</li>
 <li>Quando terminar, siga o passo 4 de “Desligar tudo”.</li>
 </ol>
 <div class="tip"><div class="tip-icon">💡</div><div class="tip-content"><strong>Para quem quiser ir além:</strong> separar <code>dev</code> e <code>prod</code> com <code>--stage</code>; trocar a chave por OIDC; ligar o SnapStart para encurtar a partida a frio do Java; pôr um domínio próprio na API.</div></div>
 '''
-
-# ── Mapa vivo (o gabarito do desenho em cada estágio) ───────────────────────────────────────────
-MAPA = '''<template id="tpl-mapa-nuvem"><svg viewBox="0 0 960 470" role="img" aria-labelledby="mapa-t"><title id="mapa-t">A arquitetura da Biblioteca na nuvem</title>
-<rect data-de="0" class="regiao" x="300" y="30" width="640" height="410" rx="16"/><text data-de="0" class="s" x="318" y="56">AWS · us-east-1</text>
-<g data-de="5"><rect class="n" x="20" y="40" width="200" height="60" rx="12"/><text class="t" x="36" y="66">Navegador</text><text class="s" x="36" y="86">a Dona Marta</text></g>
-<g data-de="5"><rect class="g" x="20" y="130" width="200" height="60" rx="12"/><text class="t" x="36" y="156">Vercel</text><text class="s" x="36" y="176">a página (frontend/)</text></g>
-<g data-de="2"><rect class="d" x="20" y="240" width="200" height="60" rx="12"/><text class="t" x="36" y="266">GitHub</text><text data-de="2" data-ate="2" class="s" x="36" y="286">repositório (a receita)</text><text data-de="3" class="s" x="36" y="286">Actions + Secrets 🔒</text></g>
-<g data-de="0"><rect class="k" x="20" y="350" width="200" height="60" rx="12"/><text class="t" x="36" y="376">Meu notebook</text><text data-de="0" data-ate="1" class="s" x="36" y="396">eu e o agente</text><text data-de="2" class="s" x="36" y="396">só git push</text></g>
-<g data-de="2"><rect class="a" x="330" y="160" width="170" height="64" rx="12"/><text class="t" x="346" y="187">API Gateway</text><text class="s" x="346" y="207">a porta HTTP</text></g>
-<g data-de="2"><rect class="f" x="550" y="70" width="190" height="54" rx="12"/><text class="t" x="566" y="93">λ ola</text><text class="m" x="566" y="112">GET /ola</text></g>
-<text data-de="2" data-ate="2" class="m" x="330" y="250">na receita · ainda não está no ar</text>
-<g data-de="4"><rect class="f" x="550" y="165" width="190" height="54" rx="12"/><text class="t" x="566" y="188">λ cadastrarLivro</text><text class="m" x="566" y="207">POST /livros</text></g>
-<g data-de="4"><rect class="f" x="550" y="260" width="190" height="54" rx="12"/><text class="t" x="566" y="283">λ listarLivros</text><text class="m" x="566" y="302">GET /livros</text></g>
-<g data-de="4"><rect class="db" x="785" y="205" width="140" height="64" rx="12"/><text class="t" x="799" y="232">DynamoDB</text><text class="s" x="799" y="252">tabela livros</text></g>
-<text data-de="4" class="m" x="752" y="182">PutItem</text><text data-de="4" class="m" x="752" y="302">Scan</text>
-<g data-de="1"><rect class="x" x="550" y="366" width="190" height="54" rx="12"/><text class="t" x="566" y="389">λ ola-console</text><text class="s" x="566" y="408">criada clicando</text></g>
-<path data-de="2" data-fluxo="api-ola" class="l" d="M500 180 C 526 180 524 97 550 97"/>
-<path data-de="4" data-fluxo="api-cad" class="l" d="M500 192 H550"/>
-<path data-de="4" data-fluxo="api-lis" class="l" d="M500 204 C 526 204 524 287 550 287"/>
-<path data-de="4" data-fluxo="cad-db" class="lv" d="M740 192 C 764 192 762 225 785 225"/>
-<path data-de="4" data-fluxo="lis-db" class="lv" d="M740 287 C 764 287 762 250 785 250"/>
-<path data-de="5" data-fluxo="nav-vercel" class="l" d="M120 100 V130"/>
-<path data-de="5" data-fluxo="nav-api" class="lb" d="M220 70 C 290 70 270 180 330 180"/>
-<path data-de="2" data-fluxo="note-gh" class="l" d="M120 350 V300"/>
-<path data-de="5" data-fluxo="gh-vercel" class="l" d="M120 240 V190"/>
-<path data-de="3" data-fluxo="gh-aws" class="lb" d="M220 270 H300"/>
-</svg></template>'''
-
 
 def montar():
     corpo = ''.join([
@@ -888,13 +885,12 @@ def montar():
 <span class="hero-badge aws">Capítulo 05 · Cloud</span>
 <h1>A Biblioteca vai para a <span style="color:var(--acento)">nuvem</span></h1>
 <p class="subtitle">Um sistema serverless completo na <strong>sua conta da AWS</strong>: página, API, banco e publicação automática. O agente escreve o código; você desenha a arquitetura antes, publica pelo GitHub e confere tudo no console da AWS.</p>
-<div class="hero-stack"><span class="stack-chip aws">⚡ Lambda + API Gateway</span><span class="stack-chip aws">🗄️ DynamoDB</span><span class="stack-chip aws">📜 Serverless Framework</span><span class="stack-chip verde">🚀 GitHub Actions</span><span class="stack-chip verde">🖥️ Vercel</span><span class="stack-chip verde">✏️ draw.io</span><span class="stack-chip verde">🤖 agente constrói</span></div>
+<div class="hero-stack"><span class="stack-chip aws">⚡ Lambda + API Gateway</span><span class="stack-chip aws">🗄️ DynamoDB</span><span class="stack-chip aws">📜 Serverless Framework</span><span class="stack-chip verde">🚀 GitHub Actions</span><span class="stack-chip verde">🖥️ Vercel</span><span class="stack-chip verde">✏️ mapa de ligar</span><span class="stack-chip verde">🤖 agente constrói</span></div>
 <div class="direct-note"><strong>Meta da tarde:</strong> sair de uma conta vazia para um sistema que se publica sozinho a cada push, e que você sabe desenhar de cabeça.</div>
 </section>
 <main class="container">
 {corpo}<p class="cap-footer">Backend Moderno, Agentes de IA e Cloud · Programa AI · Prof. Kelson</p>
 </main>
-{MAPA}
 <script src="../../shared/scripts.js"></script><script src="cap5.js"></script></body></html>
 '''
     SAIDA.write_text(pagina, encoding='utf-8')

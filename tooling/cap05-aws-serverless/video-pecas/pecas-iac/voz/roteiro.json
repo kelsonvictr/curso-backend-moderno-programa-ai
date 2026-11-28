@@ -1,0 +1,92 @@
+{
+  "C01": [
+    {
+      "role": "LLM",
+      "text": "O Beto montou a nuvem da biblioteca inteira. Clicando."
+    }
+  ],
+  "C02": [
+    {
+      "role": "BETO",
+      "text": "Trinta e sete cliques! Função, porta de entrada, permissão. Ficou uma beleza."
+    }
+  ],
+  "C03": [
+    {
+      "role": "LIA",
+      "text": "Ótimo. Agora faz igual na conta de testes, que a gente vai precisar."
+    }
+  ],
+  "C04": [
+    {
+      "role": "BETO",
+      "text": "Igual? Eu… cliquei em Avançar… depois marquei uma caixinha… ou eram duas?"
+    }
+  ],
+  "C05": [
+    {
+      "role": "LLM",
+      "text": "Infra clicada mora na memória de quem clicou. E memória falha."
+    }
+  ],
+  "C06": [
+    {
+      "role": "LIA",
+      "text": "E se a gente escrevesse a nuvem, como escreve código?"
+    }
+  ],
+  "C07": [
+    {
+      "role": "LLM",
+      "text": "Isso tem nome: infraestrutura como código. Um arquivo de texto diz o que deve existir."
+    }
+  ],
+  "C08": [
+    {
+      "role": "BETO",
+      "text": "Tipo uma receita de bolo?"
+    }
+  ],
+  "C09": [
+    {
+      "role": "LLM",
+      "text": "Uma receita que a própria cozinha executa. Um comando lê o arquivo e cria tudo, sempre igual."
+    }
+  ],
+  "C10": [
+    {
+      "role": "LIA",
+      "text": "E se alguém mudar a receita?"
+    }
+  ],
+  "C11": [
+    {
+      "role": "LLM",
+      "text": "Fica no histórico do Guit: quem mudou, quando e por quê. Dá até para revisar antes."
+    }
+  ],
+  "C12": [
+    {
+      "role": "BETO",
+      "text": "Então eu posso apagar tudo sem medo?"
+    }
+  ],
+  "C13": [
+    {
+      "role": "LLM",
+      "text": "Pode. Um comando apaga, outro recria."
+    }
+  ],
+  "C14": [
+    {
+      "role": "LLM",
+      "text": "Infra escrita se refaz; infra clicada se perde."
+    }
+  ],
+  "C15": [
+    {
+      "role": "LLM",
+      "text": "Na Programa Aí, a gente monta peça por peça."
+    }
+  ]
+}
