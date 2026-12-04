@@ -603,3 +603,22 @@ planejamento com o prof (só `.specs/`, ROADMAP e CLAUDE.md; **nenhum HTML tocad
   a esteira 3D. Os 12 pontos, os prompts e os ZIPs seguem os mesmos (só o AGENTS.md cita
   `docs/arquitetura.png` no lugar do `.drawio`; ZIPs regenerados).
 - **Vídeos:** motor "peça por peça" com as vozes já pagas dos 8-bit. Detalhe em 16-cap5-aws-serverless.md.
+
+
+## 2026-12-04 — Cap 05 ganha o ponto 13: um mini-sistema como desafio extra
+- **Contexto:** na aula anterior a turma publicou o Lambda; em 05/12 faltam DynamoDB (06) e página (07).
+  O professor quer, no fim do capítulo, um desafio para os alunos treinarem sozinhos, sem preparar
+  conteúdo novo nem dar capítulo novo nessa aula.
+- **Decisão:** ponto 13, “Desafio extra: um sistema seu”. Achados e Perdidos do bairro num repositório
+  novo, clonado ao lado do `biblioteca-serverless`, que o agente lê como molde (só leitura). Níveis
+  🟢 API no ar, 🟡 página na Vercel com CORS, 🔴 `DELETE` (o raciocínio do 09). Prompts escritos pelo
+  aluno; o modelo do nível 1 fica no olhinho. Começa em sala se sobrar tempo, antes do 11 (desligar);
+  o resto é de casa. O desafio 09 (DELETE na Biblioteca) continua igual.
+- **Por que um mini-sistema e não um sistema do zero:** depois do 06 e do 07 sobram uns 60 a 90 min. Refazer
+  os pontos 04–07 do zero levou ~2 h guiado. Copiar o molde desloca o trabalho para o que muda.
+- **Armadilha que o desafio ensina:** `service` copiado igual = mesma pilha do CloudFormation; o push
+  apaga as funções e a tabela da Biblioteca. Chave: segunda access key no mesmo usuário (a secreta só
+  aparece uma vez e foi direto aos Secrets). Desligar passa a ser de duas pilhas e duas chaves.
+- **Depois do Cap 05:** o professor quer um único capítulo novo no curso, o mesmo sistema sem
+  serverless, em Java + Spring (serviço da AWS a definir).
+

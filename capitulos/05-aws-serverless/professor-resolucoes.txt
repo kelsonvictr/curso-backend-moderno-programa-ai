@@ -120,4 +120,21 @@ Gabarito completo: tooling/cap05-aws-serverless/referencia/ (e os ZIPs em apoio/
   atualizar config.js. No fim de vez: apagar a access key no IAM e os Secrets no GitHub.
 
 [12] O que você leva
-  Casa: desafio 09, print do mapa no README (docs/arquitetura.png) com uma frase por caixa, e desligar.
+  Casa: desafio 09, desafio 13 até o nível possível, print do mapa no README (docs/arquitetura.png)
+  com uma frase por caixa, e desligar as duas pilhas.
+
+[13] Desafio extra: um sistema seu (Achados e Perdidos)
+  Sem conteúdo novo: o aluno refaz 04–07 sozinho num repositório novo (achados-serverless), clonado
+  ao lado do biblioteca-serverless, que o agente lê como molde (só leitura). Segunda access key no mesmo
+  usuário deploy-biblioteca (o IAM aceita duas), colada direto nos Secrets do repositório novo. Em sala se sobrar tempo, ANTES do 11; o resto é de casa.
+  Níveis: 🟢 POST /achados (oQue, onde) + GET /achados, testes, esteira verde, item no DynamoDB;
+  🟡 frontend/ + projeto NOVO na Vercel + CORS com a origem nova; 🔴 DELETE /achados/{id} + botão
+  "devolvido" (mesmos 5 lugares do 09: DeleteItem e DELETE no CORS).
+  O que mais quebra: service ainda "biblioteca-serverless" → o push ATUALIZA a pilha da Biblioteca
+  (funções somem, a tabela de livros é apagada com os dados). Conserto: service novo + Run workflow
+  na esteira da Biblioteca. Também: mvnw sem +x na cópia ("Permission denied"); Secrets esquecidos
+  (para em "Entrar na AWS"); allowedOrigins com a Vercel da Biblioteca; agente editando o molde.
+  Quiz: mesmo service = mesma pilha; a chave vale para a conta inteira.
+  Critério de processo: desenho no caderno com nomes novos ANTES do prompt; prompt escrito pelo aluno
+  (o modelo fica no olhinho); git status limpo no biblioteca-serverless; publicação só pela esteira.
+  Fim: desligar as DUAS pilhas (achados-serverless-dev também) e só então apagar as duas access keys.

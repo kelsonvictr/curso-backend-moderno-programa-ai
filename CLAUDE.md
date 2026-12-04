@@ -268,7 +268,8 @@ passo a passo. Cada estado deve responder: **antes, ação, depois, como provar 
   ZIPs com `python3 tooling/build-cap05-biblioteca-serverless.py`; validar com
   `python3 tooling/validate-cap05-biblioteca-serverless.py` (sem AWS: testes, jar, `serverless package`).
   Página gerada por `python3 tooling/cap05-aws-serverless/montar_index.py`: edite o script e regenere.
-- Manter 12 pontos do HTML, professor.txt e professor-resolucoes.txt sincronizados. Sem links dos TXTs.
+- Manter 13 pontos do HTML, professor.txt e professor-resolucoes.txt sincronizados. Sem links dos TXTs.
+  O 13 (04/12) é o desafio extra: mini-sistema Achados e Perdidos com a Biblioteca como molde.
 - **Nunca rode deploy na conta do professor sem ele pedir.** As saídas de deploy/console/Vercel/Actions
   na página são formato esperado até alguém fazer o roteiro numa conta real (ver "O que NÃO foi provado").
 - **Desde 28/11/2026 o desenho é o mapa de ligar** (`.mapa-nuvem` em `cap5.js`, modos `ligar`, `vitrine`,

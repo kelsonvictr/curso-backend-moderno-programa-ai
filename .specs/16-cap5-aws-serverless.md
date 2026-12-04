@@ -36,13 +36,15 @@ Actions, CI/CD." Depois acrescentou, nesta ordem:
 - **Cold start.** Java 21 com o SDK leva alguns segundos na primeira chamada. Vira conteúdo
   (a função dormia), não defeito. `memorySize: 1024` reduz.
 
-## Estrutura (12 pontos; ordem refeita em 14/11 para o fluxo sem CLI)
+## Estrutura (13 pontos; ordem refeita em 14/11 para o fluxo sem CLI; 13 acrescentado em 04/12)
 01 A Biblioteca vai para a nuvem (história, mapa da tarde) · 02 Conferir a bancada (console em
 us-east-1, budget, Java, repo, `AGENTS.md`, primeiro desenho) · 03 Serverless: uma função no console
 · 04 IaC: a receita vai para o GitHub e o CloudFormation continua vazio · 05 CI/CD: chave no IAM →
 Secrets → workflow → push publica · ☕ · 06 DynamoDB · 07 Front na Vercel + CORS · 08 BugZilla da
 nuvem · 09 Desafio individual (`DELETE /livros/{id}`) · 10 O agente revisa a infra · 11 Desligar
-tudo (console) · 12 O que você leva.
+tudo (console) · 12 O que você leva · 13 Desafio extra: um sistema seu (Achados e Perdidos, repositório
+novo com a Biblioteca como molde; níveis 🟢 API, 🟡 página, 🔴 DELETE; em sala se sobrar tempo, antes
+do 11, senão casa).
 
 Cada ponto de construção (03–07): 📖 conceito (`analogy conceito`: nome oficial, o que diz, por que
 existe, como reconhecer, cuidado) → 💡 ideia + Regra → ✏️ desenhe no draw.io → 🤖 peça ao agente

@@ -47,6 +47,8 @@ UMA TARDE (apertado; ver o plano de dois sábados abaixo)
 17:05 (15)  11 Desligar no console: S3 Empty → CloudFormation Delete; depois "quem lembra da ola-console?".
 17:20 (10)  12 Cinco frases + casa.
 casa        09 Desafio DELETE /livros/{id} (um push recria o sistema; o endereço da API muda).
+sobrou?     13 Desafio extra, Achados e Perdidos (mini-sistema com a Biblioteca como molde). Faça
+            ANTES do 11 (desligar), para a chave e a Biblioteca continuarem vivas. Não terminou: casa.
 
 DOIS SÁBADOS (recomendado para turma mista com conta real)
   Sábado A: 01 a 05. Termina com a esteira verde e o /ola no ar. Casa: print do mapa no README.
