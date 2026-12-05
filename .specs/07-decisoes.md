@@ -622,3 +622,16 @@ planejamento com o prof (só `.specs/`, ROADMAP e CLAUDE.md; **nenhum HTML tocad
 - **Depois do Cap 05:** o professor quer um único capítulo novo no curso, o mesmo sistema sem
   serverless, em Java + Spring (serviço da AWS a definir).
 
+## 2026-12-05 — O desafio dos Achados vira um capítulo enxuto (05b)
+- **Pedido do professor:** um capítulo “bem enxuto, só com o roadmap e prompts”, para a turma construir
+  depois do Cap 05 um sisteminha com back, banco e front na mesma arquitetura.
+- **Decisão:** `capitulos/05b-desafio-achados/`, gerado por `tooling/cap05-aws-serverless/montar_desafio.py`
+  (reaproveita os componentes do `montar_index.py` e o `cap5.css`). Roteiro, bancada e 5 etapas
+  (esteira → banco → página/CORS → DELETE → revisor e desligar), cada uma com objetivo, desenho em uma
+  linha, prompt pronto, confira, push e prova. Sem teoria nova, sem mapa de ligar, sem ZIPs nem gabarito
+  de código: os critérios de correção ficam no `professor-resolucoes.txt` do Cap 05, ponto [13].
+- **Revê a entrada de 04/12:** o ponto 13 do Cap 05 deixou de ter os níveis e o prompt-modelo; virou um
+  card com as 5 etapas e o botão para o roteiro. Os prompts agora vêm prontos (antes, o aluno escrevia).
+- **Etapa 1 com `GET /achados` devolvendo `[]`:** prova a esteira e o `service` novo antes do banco,
+  como o `/ola` fez na Biblioteca. Hub ganhou o card “Desafio · 05”.
+

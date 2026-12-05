@@ -350,3 +350,8 @@ pre, code, .code-block pre, .terminal-body, .prompt pre, .mapa-nuvem text, .maq 
   .laje, .cubo-lam, .pacote, .cubo > i, .est-placa { transition: none; }
   .dia-carta.voa, .mapa-nuvem .peca.treme { animation: none; }
 }
+
+/* Ponto 13: botão para o roteiro do desafio (capitulos/05b-desafio-achados). */
+.abrir-desafio { text-align: center; margin: 22px 0 10px; }
+.btn-desafio { display: inline-block; padding: 13px 26px; border-radius: 50px; background: linear-gradient(135deg, var(--acento), #ec7211); color: #0a0a12; font-weight: 900; text-decoration: none; }
+.btn-desafio:hover, .btn-desafio:focus-visible { filter: brightness(1.08); }

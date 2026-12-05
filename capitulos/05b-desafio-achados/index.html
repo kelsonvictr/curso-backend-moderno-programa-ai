@@ -1,0 +1,189 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Desafio do Cap 05 — Achados e Perdidos na nuvem | Backend Moderno</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="../../shared/components.css"><link rel="stylesheet" href="../../shared/animations.css"><link rel="stylesheet" href="../05-aws-serverless/cap5.css">
+<style>.desenho-etapa{color:var(--text-dim);font-size:.92rem;margin:4px 0 0}.direct-note{margin:0 0 6px}</style></head>
+<body><div class="bg-grid"></div><div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="progress-track"><div class="progress-bar"></div></div>
+<button class="menu-toggle" onclick="openSidebar()" aria-label="Abrir menu">☰</button><div class="sidebar-overlay"></div>
+<nav class="sidebar-nav" aria-label="Navegação do desafio"><button class="sidebar-close" onclick="closeSidebar()" aria-label="Fechar menu">✕</button>
+<div class="sidebar-header"><h3>🧳 Desafio do Cap 05</h3><a class="sidebar-back" href="../../">← Voltar ao curso</a></div>
+<div class="sidebar-group"><div class="sidebar-group-title">Roteiro e prompts</div>
+<a class="sidebar-link" href="../05-aws-serverless/">☁️ Cap 05 · a Biblioteca (o molde)</a>
+<a class="sidebar-link" href="#roteiro" onclick="goTo('roteiro');return false"><span class="dot"></span> 🧳 Achados e Perdidos na nuvem</a>
+<a class="sidebar-link" href="#bancada" onclick="goTo('bancada');return false"><span class="dot"></span> 🧰 Bancada</a>
+<a class="sidebar-link" href="#etapa1" onclick="goTo('etapa1');return false"><span class="dot"></span> 1️⃣ Etapa 1 · Esqueleto e esteira</a>
+<a class="sidebar-link" href="#etapa2" onclick="goTo('etapa2');return false"><span class="dot"></span> 2️⃣ Etapa 2 · O banco</a>
+<a class="sidebar-link" href="#etapa3" onclick="goTo('etapa3');return false"><span class="dot"></span> 3️⃣ Etapa 3 · A página</a>
+<a class="sidebar-link" href="#etapa4" onclick="goTo('etapa4');return false"><span class="dot"></span> 4️⃣ Etapa 4 · Devolvido!</a>
+<a class="sidebar-link" href="#etapa5" onclick="goTo('etapa5');return false"><span class="dot"></span> 5️⃣ Etapa 5 · Revisar e desligar</a>
+</div></nav>
+<section class="hero">
+<span class="hero-badge aws">Desafio do Capítulo 05</span>
+<h1>Achados e Perdidos na <span style="color:var(--acento)">nuvem</span></h1>
+<p class="subtitle">Back, banco e página, na mesma arquitetura da Biblioteca, construídos <strong>por você</strong>. Só o roteiro e os prompts: o agente escreve, você confere, a esteira publica.</p>
+<div class="hero-stack"><span class="stack-chip aws">⚡ Lambda + API Gateway</span><span class="stack-chip aws">🗄️ DynamoDB</span><span class="stack-chip verde">🚀 GitHub Actions</span><span class="stack-chip verde">🖥️ Vercel</span><span class="stack-chip verde">🤖 6 prompts</span></div>
+<div class="direct-note"><strong>Pré-requisito:</strong> a Biblioteca do Cap 05 no seu repositório, com a esteira verde ao menos uma vez.</div>
+</section>
+<main class="container">
+<section class="step-section" id="roteiro"><div class="step-header"><div class="step-number sn-aws">🧳</div><div><div class="step-title">Achados e Perdidos na nuvem</div><div class="step-sub">Um sistema seu, na arquitetura da Biblioteca</div></div></div>
+<div class="card">
+<p>Na padaria do Seu Joaquim, vizinha da Biblioteca, os achados e perdidos do bairro moram num caderno: “guarda-chuva preto, achado no ponto de ônibus”. Ele viu a página da Dona Marta e quer uma igual.</p><p>Você vai construir esse sistema <strong>sozinho</strong>, com a mesma arquitetura da Biblioteca: back, banco e página, publicados pela esteira. Não há teoria nova aqui. São cinco etapas, cada uma com um prompt pronto, o que conferir e como provar.</p><div class="analogy"><div class="analogy-title">A ideia</div><p>A Biblioteca é o molde. O agente lê o repositório dela e monta o novo. O seu trabalho de engenharia está no que <em>muda</em>: nomes, tabela, permissões e a origem do CORS. É ali que uma cópia apressada quebra o sistema novo, ou o antigo.</p><p class="regra"><strong>Regra:</strong> o molde se reaproveita; os nomes, não.</p></div><h3 class="passo">🗺️ As peças e a etapa em que cada uma entra</h3><div class="tabela-wrap"><table class="tabela"><thead><tr><th>Peça</th><th>O que faz nos Achados</th><th>Entra na etapa</th></tr></thead><tbody><tr><td>GitHub + Actions</td><td>guarda o código e publica a cada push, com a chave nos Secrets</td><td>1</td></tr><tr><td>API Gateway</td><td>o endereço público: recebe <code>GET</code>, <code>POST</code> e <code>DELETE</code> em <code>/achados</code></td><td>1</td></tr><tr><td>Lambda <code>listarAchados</code></td><td>devolve a lista de achados</td><td>1</td></tr><tr><td>DynamoDB + Lambda <code>registrarAchado</code></td><td>a tabela que guarda os achados e a função que grava neles</td><td>2</td></tr><tr><td>Vercel</td><td>guarda a página; quem chama a API é o navegador</td><td>3</td></tr><tr><td>Lambda <code>devolverAchado</code></td><td>apaga o achado quando o dono aparece</td><td>4</td></tr></tbody></table></div><div class="checkpoints"><div class="checkpoint"><div class="checkpoint-mark">1</div><div><h4>Esqueleto e esteira</h4><p>Uma função no ar, publicada pelo push.</p></div></div><div class="checkpoint"><div class="checkpoint-mark">2</div><div><h4>O banco</h4><p>Cadastrar e listar achados numa tabela.</p></div></div><div class="checkpoint"><div class="checkpoint-mark">3</div><div><h4>A página</h4><p>Na Vercel, esbarrando no CORS e liberando só a sua origem.</p></div></div><div class="checkpoint"><div class="checkpoint-mark">4</div><div><h4>Devolvido!</h4><p>Apagar um achado pela página.</p></div></div><div class="checkpoint"><div class="checkpoint-mark">5</div><div><h4>Revisar e desligar</h4><p>O agente revisa; você julga e desliga as duas pilhas.</p></div></div></div><div class="tip"><div class="tip-icon">💡</div><div class="tip-content"><strong>Começou em sala e não terminou?</strong> Continue em casa, da etapa em que parou. Cada etapa termina com o sistema funcionando.</div></div>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="bancada"><div class="step-header"><div class="step-number sn-aws">🧰</div><div><div class="step-title">Bancada</div><div class="step-sub">Repositório novo, chave nova, o molde ao lado</div></div></div>
+<div class="card">
+<ol class="cliques"><li>No GitHub, crie o repositório <strong>privado</strong> <code>achados-serverless</code> e clone-o <strong>na mesma pasta</strong> onde está o <code>biblioteca-serverless</code>, um ao lado do outro. Assim o agente acha o molde em <code>../biblioteca-serverless</code>.</li><li>A chave secreta da Biblioteca só apareceu uma vez e foi direto para os Secrets dela. Então, no console da AWS, abra <strong>IAM → Users → deploy-biblioteca → Security credentials → Create access key</strong> e gere uma <strong>segunda access key</strong> (o IAM aceita duas por usuário).</li><li>No repositório novo, em <strong>Settings → Secrets and variables → Actions</strong>, crie <code>AWS_ACCESS_KEY_ID</code> e <code>AWS_SECRET_ACCESS_KEY</code> com a chave nova. Da página da AWS direto para o GitHub, sem passar por arquivo.</li><li>Abra o agente (Claude Code, Codex ou Antigravity) no terminal, <strong>dentro</strong> da pasta <code>achados-serverless</code>.</li></ol><div class="warning"><div class="warning-icon">⚠️</div><div class="warning-content"><strong>A Biblioteca precisa continuar de pé?</strong> Não. O agente só lê os arquivos dela no disco. Mas a chave precisa estar viva: não apague as access keys até terminar.</div></div>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="etapa1"><div class="step-header"><div class="step-number sn-aws">1️⃣</div><div><div class="step-title">Etapa 1 · Esqueleto e esteira</div><div class="step-sub">Uma função no ar pelo push</div></div></div>
+<div class="card">
+<div class="direct-note"><strong>Objetivo:</strong> uma função no ar, publicada pelo push. Ainda sem banco: o <code>GET /achados</code> devolve uma lista vazia.</div><p class="desenho-etapa">✏️ <strong>Antes do prompt, desenhe</strong> no caderno as peças desta etapa: GitHub → Actions → AWS, e API Gateway → <code>listarAchados</code>.</p><div class="prompt"><div class="prompt-top"><strong>Prompt 1 · esqueleto e esteira</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+Este repositório (achados-serverless) está vazio. Ao lado dele, em ../biblioteca-serverless,
+está a Biblioteca que publiquei na aula: Java 21 puro, Serverless Framework v3, deploy pelo
+GitHub Actions com a chave nos Secrets.
+Vou construir os Achados e Perdidos do bairro com a mesma arquitetura, em etapas.
+Etapa 1: só a esteira publicando uma função.
+
+<span class="prompt-key">[TAREFA]</span>
+Usando a Biblioteca como molde, crie:
+- AGENTS.md e CLAUDE.md, com o nome do sistema trocado.
+- backend/ com o Maven Wrapper, o pacote br.com.achados e a função listarAchados em
+  GET /achados, que por enquanto devolve [] (lista vazia), com um teste.
+- backend/serverless.yml com service: achados-serverless.
+- .github/workflows/deploy.yml igual ao da Biblioteca.
+
+<span class="prompt-key">[LIMITES]</span>
+../biblioteca-serverless é só leitura: não altere nada lá.
+Sem tabela, sem IAM e sem página por enquanto. Não rode git push nem nada de AWS.
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Liste os arquivos criados, mostre o serverless.yml inteiro e rode os testes pelo Maven Wrapper.
+
+<span class="prompt-key">[PAUSA]</span>
+Mostre o plano e espere o meu OK.</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🔎 Confira antes do push</h3><ul class="confira"><li>O <code>service:</code> é <code>achados-serverless</code>. Se ficar <code>biblioteca-serverless</code>, o push <strong>sobrescreve a Biblioteca</strong>.</li><li>Nenhum <code>livro</code> sobrou no código, nos testes ou no <code>serverless.yml</code>.</li><li>Os testes passaram no terminal do agente.</li><li>Nada mudou na Biblioteca: na pasta dela, <code>git status</code> diz <em>nothing to commit</em>.</li></ul><div class="code-block comando" data-copiavel><div class="code-header"><span class="filename">no terminal, na raiz do repositório achados-serverless</span><button type="button" class="copiar-btn" data-copy-code>📋 Copiar</button></div><pre>git add .
+git commit -m "Esqueleto dos Achados e esteira"
+git push</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">✅ Prove</h3><ul class="confira"><li>Na aba <strong>Actions</strong> do repositório novo, a execução ficou verde.</li><li>No log do passo <strong>Publicar na AWS</strong>, copie o endereço e abra <code>…/achados</code> no navegador: aparece <code>[]</code>.</li><li>No <strong>CloudFormation</strong> há duas pilhas: <code>biblioteca-serverless-dev</code> e <code>achados-serverless-dev</code>.</li></ul><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>👀 Travou?</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><p><strong>“Permission denied” no passo “Rodar os testes”.</strong> O <code>mvnw</code> perdeu a permissão de execução na cópia. Peça ao agente para rodar <code>git update-index --chmod=+x backend/mvnw</code>, faça commit e push.</p><p><strong>A esteira para em “Entrar na AWS”.</strong> Faltam os Secrets no repositório novo. Cada repositório tem os seus.</p><p><strong>Só existe uma pilha, e a Biblioteca mudou.</strong> O <code>service</code> ficou igual. Corrija o nome e dê push; depois rode <strong>Run workflow</strong> na esteira da Biblioteca para trazê-la de volta.</p></div></div>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="etapa2"><div class="step-header"><div class="step-number sn-aws">2️⃣</div><div><div class="step-title">Etapa 2 · O banco</div><div class="step-sub">Cadastrar e listar numa tabela</div></div></div>
+<div class="card">
+<div class="direct-note"><strong>Objetivo:</strong> cadastrar e listar achados numa tabela de verdade.</div><p class="desenho-etapa">✏️ <strong>Antes do prompt, desenhe</strong> no caderno as peças desta etapa: as duas funções ligadas à tabela, com o nome da ação do IAM em cada seta.</p><div class="prompt"><div class="prompt-top"><strong>Prompt 2 · o banco</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+A esteira publica o GET /achados, que ainda devolve []. Etapa 2: os achados ganham memória,
+como os livros na Biblioteca.
+Meu desenho: API Gateway → registrarAchado (POST /achados) → tabela, com PutItem;
+API Gateway → listarAchados (GET /achados) → tabela, com Scan.
+
+<span class="prompt-key">[TAREFA]</span>
+- Uma tabela DynamoDB no serverless.yml, com chave id (texto) e cobrança por uso.
+- POST /achados recebe {"oQue": "...", "onde": "..."}, gera o id, grava e responde 201 com o item.
+  Sem oQue ou sem onde, responde 400.
+- GET /achados passa a ler da tabela.
+- Testes para os dois handlers, sem AWS, como na Biblioteca.
+
+<span class="prompt-key">[LIMITES]</span>
+IAM só dynamodb:PutItem e dynamodb:Scan, só nesta tabela. Nada de "*".
+Não altere a Biblioteca. Não rode git push.
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Mostre o diff do serverless.yml e rode os testes.
+
+<span class="prompt-key">[PAUSA]</span>
+Mostre o plano e espere o meu OK.</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🔎 Confira antes do push</h3><ul class="confira"><li>A tabela tem <code>BillingMode: PAY_PER_REQUEST</code>. Com capacidade provisionada, ela cobra mesmo parada.</li><li>O bloco <code>iam</code> tem só <code>PutItem</code> e <code>Scan</code>, e o <code>Resource</code> aponta para esta tabela, não para <code>"*"</code>.</li><li>O cliente do DynamoDB é criado uma vez, no construtor do handler, e não a cada chamada.</li></ul><div class="code-block comando" data-copiavel><div class="code-header"><span class="filename">no terminal, na raiz do repositório achados-serverless</span><button type="button" class="copiar-btn" data-copy-code>📋 Copiar</button></div><pre>git add .
+git commit -m "Achados ganham uma tabela"
+git push</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">✅ Prove</h3><ul class="confira"><li>No Insomnia, um <code>POST …/achados</code> com <code>{"oQue": "guarda-chuva preto", "onde": "ponto de ônibus"}</code> devolve <strong>201</strong> com um <code>id</code>.</li><li>Um <code>GET …/achados</code> mostra o achado.</li><li>No console do <strong>DynamoDB</strong>, a tabela <code>achados-serverless-dev-…</code> tem o item (<strong>Explore items</strong>).</li></ul><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>👀 Travou?</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><p><strong>500 no POST.</strong> Abra Lambda → função → <strong>Monitor → View CloudWatch logs</strong>. <em>AccessDenied</em> quer dizer que falta a ação no IAM ou que o <code>Resource</code> aponta para a tabela errada.</p></div></div>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="etapa3"><div class="step-header"><div class="step-number sn-aws">3️⃣</div><div><div class="step-title">Etapa 3 · A página</div><div class="step-sub">Vercel, CORS e só a sua origem</div></div></div>
+<div class="card">
+<div class="direct-note"><strong>Objetivo:</strong> dar uma página aos Achados, publicada na Vercel.</div><p class="desenho-etapa">✏️ <strong>Antes do prompt, desenhe</strong> no caderno as peças desta etapa: navegador → Vercel (carrega a página), navegador → API Gateway (chama a API) e GitHub → Vercel (publica).</p><div class="prompt"><div class="prompt-top"><strong>Prompt 3 · a página</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+A API está no ar em &lt;cole aqui o endereço que a esteira mostrou&gt;.
+Etapa 3: um navegador abre uma página hospedada na Vercel, e a página chama a API.
+
+<span class="prompt-key">[TAREFA]</span>
+Crie a pasta frontend/ com uma página só, sem build e sem framework, no molde do
+frontend/ da Biblioteca:
+- index.html: formulário (o que é e onde foi achado) e a lista dos achados.
+- app.js: GET /achados ao abrir e POST /achados ao enviar. Mostre erros na tela e no console.
+- config.js: uma constante API_URL com o endereço da API.
+
+<span class="prompt-key">[LIMITES]</span>
+Sem npm e sem dependências. Não mexa no backend.
+Não configure CORS ainda: eu quero ver o erro primeiro. Não rode git push.
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Liste os arquivos criados e diga em que linha fica o endereço da API.
+
+<span class="prompt-key">[PAUSA]</span>
+Mostre o plano e espere o meu OK.</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🔎 Confira antes do push</h3><ul class="confira"><li>O <code>API_URL</code> termina no <code>.com</code>: sem barra e sem <code>/achados</code> no fim.</li><li>O agente não tocou no <code>backend/</code>.</li></ul><div class="code-block comando" data-copiavel><div class="code-header"><span class="filename">no terminal, na raiz do repositório achados-serverless</span><button type="button" class="copiar-btn" data-copy-code>📋 Copiar</button></div><pre>git add .
+git commit -m "Página dos Achados"
+git push</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🖱️ Publique na Vercel</h3><ol class="cliques"><li>Em vercel.com: <strong>Add New… → Project</strong> e importe o <code>achados-serverless</code>. É um projeto <strong>novo</strong>, separado do da Biblioteca.</li><li>Em <strong>Root Directory</strong>, escolha <code>frontend</code>. <strong>Framework Preset</strong>: <em>Other</em>. <strong>Deploy</strong>.</li><li>Abra a página e aperte <strong>F12 → Console</strong>. O erro de CORS é o esperado: a API respondeu, e o navegador jogou a resposta fora.</li></ol><div class="prompt"><div class="prompt-top"><strong>Prompt 4 · liberar a origem</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+A página está em &lt;cole aqui o endereço da sua Vercel&gt;. O navegador bloqueou a chamada à API:
+"blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present".
+
+<span class="prompt-key">[TAREFA]</span>
+No serverless.yml, libere CORS no httpApi só para essa origem, com os métodos GET e POST
+e o cabeçalho Content-Type.
+
+<span class="prompt-key">[LIMITES]</span>
+Não use "*" em allowedOrigins. Não mexa no código Java nem no frontend. Não rode git push.
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Mostre o diff do serverless.yml.</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🔎 Confira antes do push</h3><ul class="confira"><li>Em <code>allowedOrigins</code> está o endereço da página <strong>dos Achados</strong>, não o da Biblioteca, com <code>https://</code> e sem barra no fim.</li><li>Não há <code>"*"</code> em lugar nenhum.</li></ul><div class="code-block comando" data-copiavel><div class="code-header"><span class="filename">no terminal, na raiz do repositório achados-serverless</span><button type="button" class="copiar-btn" data-copy-code>📋 Copiar</button></div><pre>git add .
+git commit -m "CORS só para a página dos Achados"
+git push</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">✅ Prove</h3><ul class="confira"><li>Com a esteira verde, recarregue a página: a lista aparece.</li><li>Cadastre um achado pelo formulário e veja-o entrar na lista. Abra no celular: é o mesmo endereço.</li></ul>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="etapa4"><div class="step-header"><div class="step-number sn-aws">4️⃣</div><div><div class="step-title">Etapa 4 · Devolvido!</div><div class="step-sub">Um DELETE da página até a tabela</div></div></div>
+<div class="card">
+<div class="direct-note"><strong>Objetivo:</strong> apagar um achado pela página, quando o dono aparecer.</div><p class="desenho-etapa">✏️ <strong>Antes do prompt, desenhe</strong> no caderno as peças desta etapa: API Gateway → <code>devolverAchado</code> → tabela. Que ação do IAM vai na seta?</p><div class="prompt"><div class="prompt-top"><strong>Prompt 5 · devolvido</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+Os achados aparecem na página em &lt;cole aqui o endereço da sua Vercel&gt;.
+Etapa 4: quando o dono aparece, o achado sai da lista.
+Meu desenho: API Gateway → devolverAchado (DELETE /achados/{id}) → tabela.
+
+<span class="prompt-key">[TAREFA]</span>
+- DELETE /achados/{id} apaga o item e responde 204.
+- Um botão "devolvido" em cada item da página.
+- Um teste para o handler novo.
+
+<span class="prompt-key">[LIMITES]</span>
+Permissão nova no IAM só a que o DELETE precisa, só nesta tabela.
+No CORS, acrescente só o método novo. Nada de "*". Não rode git push.
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Liste todos os lugares que mudaram e diga por que cada um precisou mudar.
+
+<span class="prompt-key">[PAUSA]</span>
+Mostre o plano e espere o meu OK.</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">🔎 Confira antes do push</h3><p>Antes de olhar a lista abaixo, responda: <strong>em quantos lugares</strong> o agente precisou mexer para um <code>DELETE</code> funcionar da página até a tabela?</p><div class="toggler"><div class="toggler-header" onclick="toggleSection(this)"><span>👀 Os lugares que precisam mudar</span><span class="toggler-icon">▼</span></div><div class="toggler-body"><ol><li>O handler novo e um teste para ele.</li><li>A função e a rota <code>DELETE /achados/{id}</code> no <code>serverless.yml</code>.</li><li><strong>IAM:</strong> <code>dynamodb:DeleteItem</code>. Sem ela, 500 com <em>AccessDenied</em> no log.</li><li><strong>CORS:</strong> <code>DELETE</code> em <code>allowedMethods</code>. Sem ele, funciona no Insomnia e falha na página.</li><li>O botão na página.</li></ol></div></div><div class="code-block comando" data-copiavel><div class="code-header"><span class="filename">no terminal, na raiz do repositório achados-serverless</span><button type="button" class="copiar-btn" data-copy-code>📋 Copiar</button></div><pre>git add .
+git commit -m "Achado devolvido sai da lista"
+git push</pre><p class="copy-status" aria-live="polite"></p></div><h3 class="passo">✅ Prove</h3><ul class="confira"><li>Esteira verde. Na página, clique em “devolvido” num achado: ele some da lista e da tabela no console do DynamoDB.</li></ul>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<section class="step-section" id="etapa5"><div class="step-header"><div class="step-number sn-aws">5️⃣</div><div><div class="step-title">Etapa 5 · Revisar e desligar</div><div class="step-sub">O agente aponta, você julga, tudo desliga</div></div></div>
+<div class="card">
+<div class="direct-note"><strong>Objetivo:</strong> pôr o agente para revisar a infraestrutura que ele escreveu, julgar a revisão e desligar tudo.</div><p class="desenho-etapa">✏️ <strong>Antes do prompt, desenhe</strong> no caderno as peças desta etapa: nenhuma peça nova. Compare o desenho final com o da Biblioteca: as peças são as mesmas.</p><p>Abra uma conversa <strong>nova</strong> com o agente, para ele não “lembrar” do que escreveu, e cole:</p><div class="prompt"><div class="prompt-top"><strong>Prompt 6 · revisor de infraestrutura</strong><button type="button" data-copy>Copiar prompt</button></div><pre><span class="prompt-key">[CONTEXTO]</span>
+Você é o revisor de infraestrutura deste repositório. Não edite nenhum arquivo.
+
+<span class="prompt-key">[TAREFA]</span>
+Leia backend/serverless.yml e .github/workflows/deploy.yml e responda, com arquivo e linha:
+1. Há permissão IAM maior que o necessário?
+2. Há segredo ou chave escrito em algum arquivo?
+3. Quem pode chamar a API pelo navegador?
+4. O que acontece com a publicação se um teste falhar?
+5. O que continua custando dinheiro com o sistema parado?
+
+<span class="prompt-key">[EVIDÊNCIA]</span>
+Uma tabela: pergunta · resposta · arquivo:linha · risco (baixo, médio ou alto).</pre><p class="copy-status" aria-live="polite"></p></div><p>Cada resposta tem que apontar para uma linha que você consegue abrir. Resposta sem linha é opinião.</p><div class="quiz"><div class="quiz-q">🧠 <span>O revisor sugere trocar as três ações do IAM por <code>dynamodb:*</code>, “para não dar erro quando surgir uma rota nova”. O que você faz?</span></div><div class="quiz-options"><button class="quiz-opt" data-correct="true" onclick="checkQuiz(this,true)">Recuso: permissão nova entra quando uma rota nova pedir</button><button class="quiz-opt" onclick="checkQuiz(this,false)">Aceito: são só três ações e uma tabela, o risco é pequeno</button><button class="quiz-opt" onclick="checkQuiz(this,false)">Aceito, desde que o CORS continue sem asterisco</button></div><div class="quiz-feedback" data-correct="Isso!" data-wrong="Quase." data-explain="o erro de permissão é o aviso de que a função tentou algo que ninguém decidiu. Com o asterisco, uma função pública pode apagar a tabela inteira."></div></div><h3 class="passo">🧹 Desligue as duas pilhas e as duas chaves</h3><ol class="cliques"><li>Para cada pilha, <code>achados-serverless-dev</code> e <code>biblioteca-serverless-dev</code>: no <strong>S3</strong>, esvazie o bucket <code>…serverlessdeploymentbuck…</code> dela (<strong>Empty</strong>); no <strong>CloudFormation</strong>, <strong>Delete</strong> na pilha.</li><li>No <strong>IAM → Users → deploy-biblioteca → Security credentials</strong>, desative e apague <strong>as duas</strong> access keys.</li><li>No GitHub, apague os Secrets dos <strong>dois</strong> repositórios. Na Vercel, os projetos podem ficar: são gratuitos.</li><li>Em <strong>Billing and Cost Management</strong>, confira que a conta do mês está zerada.</li></ol><div class="tip"><div class="tip-icon">💡</div><div class="tip-content"><strong>Quer de volta depois?</strong> Gere uma chave nova, cole nos Secrets e dê <strong>Run workflow</strong>. O endereço da API muda: atualize o <code>config.js</code>. O <code>allowedOrigins</code> fica igual, porque o endereço da Vercel não muda.</div></div>
+</div></section>
+<div class="section-connector"><div class="line"></div></div>
+<p class="cap-footer">Backend Moderno, Agentes de IA e Cloud · Programa AI · Prof. Kelson</p>
+</main>
+<script src="../../shared/scripts.js"></script>
+<script>
+// Copia o prompt como texto puro (o realce é só leitura).
+async function copyPlain(t){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(t);return;}catch{}}
+const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw new Error('sem cópia');}
+function ligarCopia(sel,caixa,msg){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',async()=>{const box=b.closest(caixa),st=box.querySelector('.copy-status');
+try{await copyPlain(box.querySelector('pre').textContent.trim()+'\n');st.textContent=msg;}catch{st.textContent='Não foi possível copiar automaticamente. Selecione o texto e copie.';}}));}
+ligarCopia('[data-copy]','.prompt','Prompt copiado, sem formatação. Cole no agente.');
+ligarCopia('[data-copy-code]','[data-copiavel]','Copiado.');
+</script></body></html>

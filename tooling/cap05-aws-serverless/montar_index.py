@@ -855,71 +855,18 @@ P12 = '''
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
 # 13 · Desafio extra: um mini-sistema (começa em sala se sobrar tempo; o resto é de casa)
 # ═════════════════════════════════════════════════════════════════════════════════════════════════
-PROMPT_MODELO_13 = '''
-[CONTEXTO]
-Este repositório (achados-serverless) está vazio. Ao lado dele, em ../biblioteca-serverless,
-está a Biblioteca que publiquei na aula: Java 21 puro, Serverless Framework v3, DynamoDB,
-deploy pelo GitHub Actions com a chave nos Secrets.
-Meu desenho: Insomnia → API Gateway → registrarAchado (POST /achados) e listarAchados
-(GET /achados) → tabela de achados, com PutItem e Scan.
-
-[TAREFA]
-Monte aqui os Achados e Perdidos usando a Biblioteca como molde:
-- backend/ com POST /achados (campos "oQue" e "onde") e GET /achados, no pacote br.com.achados,
-  com um teste para cada handler e o Maven Wrapper.
-- .github/workflows/deploy.yml igual ao da Biblioteca.
-- AGENTS.md e CLAUDE.md da Biblioteca, com o nome do sistema trocado.
-
-[LIMITES]
-Não altere nada em ../biblioteca-serverless: ele é só leitura.
-No serverless.yml: service novo, IAM só PutItem e Scan na tabela nova, sem a função ola.
-Sem página por enquanto. Não rode git push nem nada de AWS.
-
-[EVIDÊNCIA]
-Liste os arquivos criados, mostre o serverless.yml inteiro e rode os testes pelo Maven Wrapper.
-
-[PAUSA]
-Mostre o plano e espere o meu OK.
-'''
-
 P13 = (
-    '<p>Na padaria do Seu Joaquim, vizinha da Biblioteca, os achados e perdidos do bairro moram num caderno: “guarda-chuva preto, achado no ponto de ônibus”. Ele viu a página da Dona Marta e quer uma igual.</p>'
-    + '<p>Agora é um <strong>sistema seu</strong>, num repositório novo. Ninguém vai guiar os passos: você desenha, escreve os prompts, confere e publica pela esteira. Começou em sala e não terminou? Continue em casa, do ponto em que parou.</p>'
-    + ideia('Você não começa do zero: a Biblioteca é o molde. O agente lê o repositório dela e monta o esqueleto do novo. O trabalho de engenharia está no que <em>muda</em>: nomes, tabela, permissões e origem do CORS. É ali que uma cópia apressada quebra o sistema novo, ou o antigo.',
-            'o molde se reaproveita; os nomes, não.')
-    + passo('🧰 Antes de começar')
-    + cliques([
-        'No GitHub, crie o repositório <strong>privado</strong> <code>achados-serverless</code> e clone-o <strong>na mesma pasta</strong> onde está o <code>biblioteca-serverless</code>, um ao lado do outro. Assim o agente acha o molde em <code>../biblioteca-serverless</code>.',
-        'Em <strong>Settings → Secrets and variables → Actions</strong> do repositório novo, crie os mesmos dois Secrets, <code>AWS_ACCESS_KEY_ID</code> e <code>AWS_SECRET_ACCESS_KEY</code>. A chave secreta da Biblioteca só apareceu uma vez e foi direto para os Secrets dela, então gere uma <strong>segunda access key</strong> no mesmo usuário <code>deploy-biblioteca</code> (o IAM aceita duas) e cole direto nos Secrets do repositório novo. Como antes: da página da AWS direto para o GitHub, sem passar por arquivo.',
-        'Abra o <a href="caderno.html" target="_blank" rel="noopener">📓 caderno</a> e desenhe as caixas do mapa do ponto 12 <strong>com os nomes novos</strong>. As peças são as mesmas; os rótulos mudam.'])
-    + passo('🎯 Três níveis: vá até onde der')
+    '<p>Na padaria do Seu Joaquim, vizinha da Biblioteca, os achados e perdidos do bairro moram num caderno. Ele viu a página da Dona Marta e quer uma igual.</p>'
+    + '<p>Agora é um <strong>sistema seu</strong>: back, banco e página, na mesma arquitetura da Biblioteca, num repositório novo. O roteiro tem cinco etapas, cada uma com o prompt, o que conferir e como provar. Começou em sala e não terminou? Continue em casa, da etapa em que parou.</p>'
     + '<div class="checkpoints">'
-      '<div class="checkpoint"><div class="checkpoint-mark">🟢</div><div><h4>Nível 1 · a API no ar</h4><p>Uma tabela, <code>POST /achados</code> (o que é e onde foi achado) e <code>GET /achados</code>, com testes. Prove: esteira verde, POST e GET no Insomnia e o item no console do <strong>DynamoDB</strong>.</p></div></div>'
-      '<div class="checkpoint"><div class="checkpoint-mark">🟡</div><div><h4>Nível 2 · a página</h4><p>Pasta <code>frontend/</code> sem build, um projeto <strong>novo</strong> na Vercel e o CORS liberando só a origem dele. Prove: cadastrar um achado pela página, no celular.</p></div></div>'
-      '<div class="checkpoint"><div class="checkpoint-mark">🔴</div><div><h4>Nível 3 · devolvido!</h4><p>O dono apareceu: <code>DELETE /achados/{id}</code> e um botão “devolvido” na página. É o mesmo raciocínio do desafio do ponto 09, agora sem lista de lugares.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">1</div><div><h4>Esqueleto e esteira</h4><p>Uma função no ar pelo push.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">2</div><div><h4>O banco</h4><p>Cadastrar e listar numa tabela.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">3</div><div><h4>A página</h4><p>Vercel e CORS só para a sua origem.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">4</div><div><h4>Devolvido!</h4><p>Um <code>DELETE</code> da página até a tabela.</p></div></div>'
+      '<div class="checkpoint"><div class="checkpoint-mark">5</div><div><h4>Revisar e desligar</h4><p>O agente revisa; você desliga as duas pilhas.</p></div></div>'
       '</div>'
-    + '<p>Cada nível segue o ritual do dia: <strong>desenhe, peça, confira</strong>. Escreva os prompts você mesmo, nos cinco blocos. Só compare com o modelo depois de escrever o seu.</p>'
-    + toggler('👀 Um prompt-modelo para o nível 1 (compare com o seu)', prompt('Modelo · o esqueleto dos Achados', PROMPT_MODELO_13)
-              + '<p>Repare no que o modelo fixa: onde está o molde e que ele é só leitura, o <code>service</code> novo e as duas ações do IAM. O resto o agente copia da Biblioteca.</p>')
-    + passo('🔎 Antes do primeiro push')
-    + confira([
-        'O <code>service:</code> do <code>serverless.yml</code> é <code>achados-serverless</code>, não <code>biblioteca-serverless</code>.',
-        'A tabela, as funções e as rotas falam de achados. Nenhum <code>livro</code> sobrou no código.',
-        'O IAM tem só as ações que as rotas usam, e só na tabela nova.',
-        'Nada mudou em <code>../biblioteca-serverless</code>: rode <code>git status</code> lá e veja <em>nothing to commit</em>.'])
-    + quiz('<span>Você copiou o <code>serverless.yml</code> da Biblioteca, trocou funções e tabela, mas esqueceu o <code>service: biblioteca-serverless</code>. O que acontece no push?</span>',
-           [('A esteira atualiza a pilha da Biblioteca: as funções dela somem e a tabela de livros é apagada, com os livros dentro', True),
-            ('Nada de grave: a AWS cria uma segunda pilha com o mesmo nome', False),
-            ('A esteira para no passo “Entrar na AWS”, porque a chave é da Biblioteca', False)],
-           'o nome da pilha vem do service e do stage. Mesmo nome, mesma pilha: o CloudFormation deixa a nuvem igual ao arquivo novo e apaga o que não está mais nele. A chave serve para a conta inteira, não para um sistema.')
-    + passo('🧹 No fim, desligue os dois')
-    + '<p>Agora são <strong>duas pilhas</strong>. Faça o passo 1 de “Desligar tudo” também para <code>achados-serverless-dev</code> (S3 → <strong>Empty</strong>, CloudFormation → <strong>Delete</strong>). Só depois, com os dois sistemas fora do ar, siga o passo 4 e apague <strong>as duas</strong> access keys.</p>'
-    + travou([
-        ('A pilha da Biblioteca mudou ou sumiu.', 'O <code>service</code> ficou igual. Corrija o nome no repositório novo e dê push. Para trazer a Biblioteca de volta, rode <strong>Run workflow</strong> na esteira dela.'),
-        ('“Permission denied” no passo “Rodar os testes”.', 'O <code>mvnw</code> perdeu a permissão de execução na cópia. Peça ao agente para rodar <code>git update-index --chmod=+x backend/mvnw</code>, faça commit e push.'),
-        ('A esteira para em “Entrar na AWS”.', 'Faltou criar os Secrets no repositório novo. Cada repositório tem os seus.'),
-        ('A página dá erro de CORS.', 'O <code>allowedOrigins</code> ainda tem o endereço da página da Biblioteca. Cada site tem a sua origem.'),
-        ('O agente quer editar a Biblioteca.', 'Recuse e repita o limite: o molde é só leitura.')])
+    + '<p class="abrir-desafio"><a class="btn-desafio" href="../05b-desafio-achados/">🧳 Abrir o roteiro dos Achados e Perdidos →</a></p>'
+    + warning('Faça antes de desligar.', 'O desafio usa a mesma conta e uma segunda chave no mesmo usuário. Só apague as chaves (passo 4 de “Desligar tudo”) quando terminar os dois sistemas.')
 )
 
 def montar():

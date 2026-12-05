@@ -269,7 +269,8 @@ passo a passo. Cada estado deve responder: **antes, ação, depois, como provar 
   `python3 tooling/validate-cap05-biblioteca-serverless.py` (sem AWS: testes, jar, `serverless package`).
   Página gerada por `python3 tooling/cap05-aws-serverless/montar_index.py`: edite o script e regenere.
 - Manter 13 pontos do HTML, professor.txt e professor-resolucoes.txt sincronizados. Sem links dos TXTs.
-  O 13 (04/12) é o desafio extra: mini-sistema Achados e Perdidos com a Biblioteca como molde.
+  O 13 é um card para o desafio enxuto `capitulos/05b-desafio-achados/` (Achados e Perdidos, 5 etapas só com
+  roteiro e prompts), gerado por `python3 tooling/cap05-aws-serverless/montar_desafio.py`.
 - **Nunca rode deploy na conta do professor sem ele pedir.** As saídas de deploy/console/Vercel/Actions
   na página são formato esperado até alguém fazer o roteiro numa conta real (ver "O que NÃO foi provado").
 - **Desde 28/11/2026 o desenho é o mapa de ligar** (`.mapa-nuvem` em `cap5.js`, modos `ligar`, `vitrine`,
